@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soft Glass · 组件库全状态预览</title>
+  <link rel="stylesheet" href="css/tokens-glass.css">
+  <link rel="stylesheet" href="css/glass-components.css">
+  <style>
+    /* 预览布局：颜色全部走变量，不出现具体色值 */
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink);
+      font-family: var(--glass-font); font-size: var(--gfs-14); line-height: var(--glh-body); }
+    .page { max-width: 1000px; margin: 0 auto; padding: var(--gsp-24) var(--gpage) var(--gsp-32); }
+    .head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--gsp-24); }
+    .head h1 { font-size: var(--gfs-20); font-weight: var(--fw-600); letter-spacing: var(--gls-hero); margin: 0; }
+    .head span { font-size: var(--gfs-11); color: var(--ink-3); }
+    .section { margin-bottom: var(--gsp-32); }
+    .section > h2 { font-size: var(--gfs-20); font-weight: var(--fw-600); letter-spacing: var(--gls-hero); margin: 0 0 var(--gsp-4); }
+    .section > .note { font-size: var(--gfs-11); color: var(--ink-3); margin: 0 0 var(--gsp-16); }
+    .states { display: flex; flex-wrap: wrap; gap: var(--gsp-16); align-items: flex-start; }
+    .cell { display: flex; flex-direction: column; gap: var(--gsp-8); }
+    .cell > span { font-size: var(--gfs-11); color: var(--ink-3); }
+    .panel { background: var(--card); border-radius: var(--gradius-lg); box-shadow: var(--shadow-l1); padding: var(--gsp-24); }
+    .hero-wrap { position: relative; }
+  </style>
+</head>
+<body>
+  <div class="page" id="page">
+    <div class="head"><h1>Soft Glass · 组件库</h1><span>第 2 轮 · 7 组件 × 5 状态 + TypeScript 类型</span></div>
+  </div>
+  <script type="module">
+    import * as g from 'js/glassUI.js';
+    const page = document.getElementById('page');
+    const states = ['default', 'hover', 'pressed', 'disabled', 'loading'];
+    const stateLabels = { default: '默认', hover: '悬停', pressed: '按压', disabled: '禁用', loading: '加载中' };
+    const cell = (label, html) => '<div class="cell"><span>' + label + '</span>' + html + '</div>';
+    const section = (title, note, body) =>
+      '<section class="section"><h2>' + title + '</h2><p class="note">' + note + '</p>' + body + '</section>';
+
+    let html = '';
+
+    // StatusChip：三色 × 五态
+    html += section('StatusChip 状态标签', '药丸形 · 状态色 15% 底 · 6px 实心圆点 · 三色语义',
+      ['mint', 'rose', 'sun'].map(tone =>
+        '<div class="states">' + states.map(s =>
+          cell(stateLabels[s], g.statusChip({ label: tone + ' / ' + stateLabels[s], tone, state: s }))
+        ).join('') + '</div>'
+      ).join('<div style="height:16px"></div>'));
+
+    // BigNumber
+    html += section('BigNumber 巨大数字', '44px tabular-nums · 极小百分比 · 下方单位与趋势',
+      '<div class="states">' + states.map(s =>
+        cell(stateLabels[s], g.bigNumber({ value: '12,840', pct: '%', unit: '元', trend: '较上月 +1,260', state: s }))
+      ).join('') + '</div>');
+
+    // MiniChart
+    const bars = [
+      { value: 40, cap: '一' }, { value: 65, cap: '二' }, { value: 52, cap: '三' },
+      { value: 88, cap: '四', tone: 'alt', mark: true }, { value: 70, cap: '五' }, { value: 46, cap: '六', tone: 'alt' },
+    ];
+    html += section('MiniChart 迷你柱状图', '柱宽 8 · 圆角 4 · 间距 12 · 无网格坐标 tooltip · 关键点 6px 圆点',
+      '<div class="states">' + states.map(s =>
+        cell(stateLabels[s], g.miniChart({ bars, state: s }))
+      ).join('') + '</div>');
+
+    // HeroCard
+    html += section('HeroCard 渐变宣传卡', '柔蓝渐变 · 白色大标题 · 半透明斜置玻璃板',
+      '<div class="states">' + states.map(s =>
+        cell(stateLabels[s], g.heroCard({ title: '把日子过成喜欢的样子', sub: '', state: s }))
+      ).join('') + '</div>');
+
+    // ChatBubble + Composer
+    html += section('ChatBubble 会话气泡', '用户玻璃气泡 + AI 白卡气泡 + 浮起胶囊输入区（4 图标 + 发送）',
+      '<div class="states">' + states.map(s =>
+        cell(stateLabels[s], g.chat({
+          messages: [{ role: 'ai', text: '今天想聊点什么？' }, { role: 'user', text: '帮我看看本周计划' }],
+          placeholder: '说点什么…', state: s,
+        }))
+      ).join('') + '</div>');
+
+    // IconButton
+    html += section('IconButton 图标按钮', '圆角 16 · 玻璃底 · 1.5px 描边图标 · 44×44 触碰区',
+      '<div class="states">' + states.map(s =>
+        cell(stateLabels[s], g.iconButton({ name: 'bell', label: '通知', state: s }))
+      ).join('') + '</div>');
+
+    // GlassNav
+    const navItems = [
+      { id: 'home', icon: 'home', label: '首页' }, { id: 'chart', icon: 'chart', label: '图表' },
+      { id: 'bell', icon: 'bell', label: '通知' }, { id: 'user', icon: 'user', label: '我的' },
+    ];
+    html += section('GlassNav 浮动底栏', '玻璃模糊 · 胶囊圆角 · 左侧 56 深墨 FAB + 右侧 4 描边图标',
+      '<div class="states">' + states.map(s =>
+        cell(stateLabels[s], g.glassNav({ items: navItems, activeId: 'home', state: s }))
+      ).join('') + '</div>');
+
+    page.insertAdjacentHTML('beforeend', html);
+  </script>
+</body>
+</html>

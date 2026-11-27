@@ -1,0 +1,117 @@
+/* ============================================================
+   Butter Soft — Design Tokens
+   治愈系文艺工具界面 · 单一强调色（奶油黄）
+   本文件是唯一允许出现具体色值的地方；其余文件一律引用变量。
+   ============================================================ */
+
+:root {
+  /* ---- 色彩（按要求原样使用） ---- */
+  --butter-bg:        #FFFCF0;   /* 页面底，暖白，不用纯白 */
+  --butter-surface:   #FFFFFF;   /* 卡片面 */
+  --butter-100:       #FFF6D9;
+  --butter-200:       #FFEDA6;
+  --butter-300:       #FFE17A;   /* 主强调色：选中态、主按钮、关键数字 */
+  --butter-500:       #F5C842;   /* 按压/加深态 */
+  --ink-900:          #2E2A26;   /* 主文字，暖褐黑，禁止 #000 */
+  --ink-600:          #6B6359;   /* 次文字 */
+  --ink-400:          #9C9489;   /* 三级信息、单位、占位符 */
+  --line:             #EFEAE0;   /* 1px 边框，替代阴影 */
+  --accent-coral:     #D94F3D;   /* 极少量点缀，仅用于删除/告警图标 */
+  --income-green:     #4E9A6E;   /* 语义色：仅用于省钱页收入数字，小面积 */
+
+  /* 语义别名：兼容省钱页内联 var(--success)/var(--danger)，仍指向本系统 token */
+  --success: var(--income-green);
+  --danger:  var(--accent-coral);
+
+  /* ---- 由基础色派生的半透明值（集中定义，避免散落硬编码） ---- */
+  --overlay-mask:     rgba(46, 42, 38, .35);   /* 弹窗遮罩 */
+  --shadow-float:     0 2px 12px rgba(46, 42, 38, .08); /* 仅浮层使用 */
+
+  /* ---- 电子宠物 Butter 睡觉房间装饰（仅宠物舞台使用） ---- */
+  --room-wall-pink:     #FBE0E6;   /* 墙纸浅粉条纹 */
+  --room-wall-cream:    #FFF7ED;   /* 墙纸米白条纹 */
+  --room-wall-line:     #E7D5C8;   /* 墙面与地板交界线 */
+  --room-floor:         #F2DDCD;   /* 木地板 */
+  --room-floor-line:    #E4C9B5;   /* 地板拼缝 */
+  --room-window-frame:  #E7B9A6;   /* 窗框 */
+  --room-window-line:   #FFF7ED;   /* 窗框内描边 */
+  --room-night:         #4A4A66;   /* 窗外夜空 */
+  --room-night-2:       #6F6A8C;   /* 窗外夜空渐变 */
+  --room-moon:          #FFE9A8;   /* 月亮 */
+  --room-bed-frame:     #D8A58F;   /* 床架 */
+  --room-bed-sheet:     #FFF6F0;   /* 床单 */
+  --room-blanket:       #F2C6D2;   /* 被子 */
+  --room-blanket-fold:  #E7AFC0;   /* 被子折线 */
+  --room-pillow:        #FFFCF6;   /* 枕头 */
+  --room-bed-line:      #E3BBAE;   /* 床品描边 */
+  --room-lamp:          #FFD98A;   /* 床头灯灯罩 */
+  --room-lamp-glow:     rgba(255, 217, 138, .35); /* 床头灯光晕 */
+
+  /* ---- 字体 ---- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-hand: "ZaDao KuaiLeTi", "Muyao", "STKaiti", "KaiTi", var(--font-sans); /* 仅标题/短句点缀 */
+
+  /* ---- 字号阶梯：12 / 14 / 16 / 20 / 24 / 32 ---- */
+  --fs-12: 12px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-32: 32px;
+
+  /* ---- 行高 ---- */
+  --lh-tight:  1.5;
+  --lh-base:   1.6;
+  --lh-cn:     1.7;   /* 中文正文 */
+
+  /* ---- 字重：仅 400 / 500 / 600 ---- */
+  --fw-regular:   400;
+  --fw-medium:    500;
+  --fw-semibold:  600;
+  --ls-title: -0.02em;
+
+  /* ---- 间距：4pt 栅格，仅 4 / 8 / 12 / 16 / 24 / 32 / 48 ---- */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-6:  24px;
+  --sp-8:  32px;
+  --sp-12: 48px;
+
+  /* ---- 圆角：同层级统一 ---- */
+  --radius-pill:   999px;   /* 按钮 */
+  --radius-card:   12px;    /* 小卡片、输入框 */
+  --radius-lg:     20px;    /* 大卡片、浮层 */
+  --radius-round:  50%;     /* 头像、图标容器 */
+  --radius-nav-dot: 3px;    /* 底部导航选中圆点（6px 宽） */
+
+  /* ---- 几何尺寸 ---- */
+  --tap-min:        44px;   /* 最小触碰区 */
+  --action-height:  44px;   /* 次要按钮 */
+  --action-primary: 52px;   /* 底部主操作按钮 */
+  --nav-fab:        56px;   /* 底部导航中间主行动按钮直径 */
+  --nav-dot:        6px;    /* 选中项下方黄色圆点宽度 */
+
+  /* ---- 动效：统一 200ms ease-out，弹窗 240ms ---- */
+  --dur:       200ms;
+  --dur-modal: 240ms;
+  --ease:      ease-out;
+  --press-scale: .97;
+
+  /* ---- 层级 ---- */
+  --z-nav:   40;
+  --z-modal: 50;
+}
+
+/* ---- 手机端字号微调：整体收一档，避免小屏上文字过大 ---- */
+@media (max-width: 720px) {
+  :root {
+    --fs-12: 11px;
+    --fs-14: 13px;
+    --fs-16: 15px;
+    --fs-20: 18px;
+    --fs-24: 21px;
+    --fs-32: 28px;
+  }
+}

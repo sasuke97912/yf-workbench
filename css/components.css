@@ -1,0 +1,178 @@
+/* ============================================================
+   Butter Soft — Components
+   8 个组件的全状态样式。颜色一律引用 tokens.css 变量，
+   状态类 is-hover / is-pressed / is-disabled / is-loading 供静态预览使用。
+   ============================================================ */
+
+/* ---------- 1. Button 按钮 ---------- */
+.bs-btn { appearance: none; border: 0; cursor: pointer; font-family: var(--font-sans);
+  font-size: var(--fs-14); font-weight: var(--fw-medium); min-height: var(--action-height);
+  padding: 0 var(--sp-4); border-radius: var(--radius-pill);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease),
+    transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  white-space: nowrap; }
+.bs-btn:focus-visible { outline: 2px solid var(--butter-300); outline-offset: 2px; }
+
+.bs-btn--primary { background: var(--butter-300); color: var(--ink-900); }
+.bs-btn--primary:hover, .bs-btn--primary.is-hover { background: var(--butter-200); }
+.bs-btn--primary:active, .bs-btn--primary.is-pressed { background: var(--butter-500); transform: scale(var(--press-scale)); }
+.bs-btn--secondary { background: var(--butter-surface); color: var(--ink-600); border: 1px solid var(--line); }
+.bs-btn--secondary:hover, .bs-btn--secondary.is-hover { background: var(--butter-bg); color: var(--ink-900); }
+.bs-btn--secondary:active, .bs-btn--secondary.is-pressed { background: var(--butter-bg); transform: scale(var(--press-scale)); }
+.bs-btn--danger { background: var(--butter-surface); color: var(--accent-coral); border: 1px solid var(--line); }
+.bs-btn--danger:hover, .bs-btn--danger.is-hover { background: var(--butter-bg); }
+.bs-btn--danger:active, .bs-btn--danger.is-pressed { transform: scale(var(--press-scale)); }
+
+.bs-btn:disabled, .bs-btn.is-disabled { color: var(--ink-400); cursor: not-allowed; transform: none; }
+.bs-btn--primary:disabled, .bs-btn--primary.is-disabled { background: var(--butter-100); color: var(--ink-400); }
+.bs-btn--secondary:disabled, .bs-btn--secondary.is-disabled { background: var(--butter-surface); }
+.bs-btn--danger:disabled, .bs-btn--danger.is-disabled { background: var(--butter-surface); }
+
+.bs-btn--lg { min-height: var(--action-primary); padding: 0 var(--sp-6); font-size: var(--fs-16); }
+.bs-btn--sm { min-height: 32px; padding: 0 var(--sp-3); font-size: var(--fs-12); }
+.bs-btn--block { width: 100%; }
+
+.bs-spinner { width: 14px; height: 14px; border-radius: var(--radius-round);
+  border: 2px solid var(--butter-200); border-top-color: var(--ink-900);
+  animation: bs-spin 700ms linear infinite; flex: none; }
+.bs-btn.is-loading { color: var(--ink-600); cursor: progress; }
+.bs-btn.is-loading .bs-spinner { display: inline-block; }
+@keyframes bs-spin { to { transform: rotate(360deg); } }
+
+/* ---------- 2. Card 数据卡片 ---------- */
+.bs-card { background: var(--butter-surface); border: 1px solid var(--line);
+  border-radius: var(--radius-card); padding: var(--sp-4); }
+.bs-card--lg { border-radius: var(--radius-lg); padding: var(--sp-6); }
+.bs-card--interactive { cursor: pointer; transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.bs-card--interactive:hover, .bs-card--interactive.is-hover { border-color: var(--butter-300); }
+.bs-card--interactive:active, .bs-card--interactive.is-pressed { transform: scale(var(--press-scale)); }
+.bs-card.is-disabled { opacity: .6; cursor: not-allowed; }
+.bs-card__label { font-size: var(--fs-12); color: var(--ink-400); margin-bottom: var(--sp-2); }
+.bs-card__value { font-size: var(--fs-24); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums;
+  line-height: 1.2; color: var(--ink-900); }
+.bs-card--lg .bs-card__value { font-size: var(--fs-32); }
+.bs-card__unit { font-size: var(--fs-12); color: var(--ink-400); font-weight: var(--fw-regular); }
+.bs-card__delta { font-size: var(--fs-12); color: var(--ink-600); margin-top: var(--sp-2); }
+.bs-card__delta--up { color: var(--ink-900); }
+.bs-card.is-loading .bs-card__label,
+.bs-card.is-loading .bs-card__value,
+.bs-card.is-loading .bs-card__delta { color: transparent; background: var(--butter-100);
+  border-radius: var(--sp-1); display: block; }
+.bs-card.is-loading .bs-card__label { width: 40%; height: 12px; }
+.bs-card.is-loading .bs-card__value { width: 65%; height: 28px; margin-bottom: 0; }
+.bs-card.is-loading .bs-card__delta { width: 30%; height: 12px; }
+
+/* ---------- 3. ListItem 列表项 ---------- */
+.bs-list { list-style: none; margin: 0; padding: 0; background: var(--butter-surface);
+  border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.bs-list__group { display: flex; flex-direction: column; gap: var(--sp-4); } /* 组间留白，非逐行分割线 */
+.bs-list-item { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px;
+  padding: 0 var(--sp-4); background: var(--butter-surface);
+  transition: background var(--dur) var(--ease); }
+.bs-list-item--clickable { cursor: pointer; }
+.bs-list-item--clickable:hover, .bs-list-item--clickable.is-hover { background: var(--butter-bg); }
+.bs-list-item--clickable:active, .bs-list-item--clickable.is-pressed { background: var(--butter-100); }
+.bs-list-item.is-disabled { opacity: .55; cursor: not-allowed; }
+.bs-list-item__icon { width: 36px; height: 36px; border-radius: var(--radius-round);
+  background: var(--butter-100); display: grid; place-items: center; font-size: var(--fs-16); flex: none; }
+.bs-list-item__body { flex: 1; min-width: 0; }
+.bs-list-item__title { font-size: var(--fs-14); color: var(--ink-900); }
+.bs-list-item__desc { font-size: var(--fs-12); color: var(--ink-400); }
+.bs-list-item__value { font-size: var(--fs-14); font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums; color: var(--ink-900); }
+.bs-list-item.is-loading .bs-list-item__icon,
+.bs-list-item.is-loading .bs-list-item__title,
+.bs-list-item.is-loading .bs-list-item__desc,
+.bs-list-item.is-loading .bs-list-item__value { background: var(--butter-100); color: transparent; border-radius: var(--sp-1); }
+.bs-list-item.is-loading .bs-list-item__icon { width: 36px; height: 36px; border-radius: var(--radius-round); }
+.bs-list-item.is-loading .bs-list-item__title { height: 14px; width: 45%; }
+.bs-list-item.is-loading .bs-list-item__desc { height: 10px; width: 30%; margin-top: 6px; }
+.bs-list-item.is-loading .bs-list-item__value { height: 14px; width: 36px; }
+
+/* ---------- 4. Chip 标签 ---------- */
+.bs-chip { min-height: 32px; padding: 0 var(--sp-4); border-radius: var(--radius-pill);
+  border: 1px solid var(--line); background: var(--butter-surface); color: var(--ink-600);
+  font-size: var(--fs-12); font-family: var(--font-sans); cursor: pointer;
+  display: inline-flex; align-items: center; transition: all var(--dur) var(--ease); }
+.bs-chip:hover, .bs-chip.is-hover { color: var(--ink-900); border-color: var(--butter-300); }
+.bs-chip:active, .bs-chip.is-pressed { transform: scale(var(--press-scale)); }
+.bs-chip.is-active { background: var(--butter-200); color: var(--ink-900); border-color: var(--butter-200); }
+.bs-chip:disabled, .bs-chip.is-disabled { color: var(--ink-400); cursor: not-allowed; transform: none; }
+.bs-chip.is-loading { color: transparent; cursor: progress; position: relative; }
+.bs-chip.is-loading::after { content: ""; position: absolute; width: 12px; height: 12px;
+  border-radius: var(--radius-round); border: 2px solid var(--butter-200); border-top-color: var(--ink-900);
+  animation: bs-spin 700ms linear infinite; }
+
+/* ---------- 5. InputRow 输入行 ---------- */
+.bs-input-row { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--line); transition: border-color var(--dur) var(--ease); }
+.bs-input-row:focus-within, .bs-input-row.is-hover { border-bottom-color: var(--butter-300); }
+.bs-input-row.is-pressed { border-bottom: 2px solid var(--butter-300); }
+.bs-input-row.is-disabled { opacity: .55; cursor: not-allowed; }
+.bs-input-row__label { font-size: var(--fs-14); color: var(--ink-600); flex: none; }
+.bs-input-row__input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  color: var(--ink-900); font-family: var(--font-sans); font-size: var(--fs-14); padding: var(--sp-2) 0; }
+.bs-input-row__input::placeholder { color: var(--ink-400); }
+.bs-input-row__input:disabled { color: var(--ink-400); cursor: not-allowed; }
+.bs-input-row.is-loading .bs-input-row__input { color: transparent; }
+.bs-input-row.is-loading::after { content: ""; width: 60%; height: 14px; background: var(--butter-100);
+  border-radius: var(--sp-1); }
+
+/* ---------- 6. EmptyState 空状态 ---------- */
+.bs-empty { text-align: center; padding: var(--sp-8) var(--sp-4); }
+.bs-empty__art { width: 120px; height: 96px; }
+.bs-empty__text { font-family: var(--font-hand); font-size: var(--fs-20); color: var(--ink-600);
+  margin: var(--sp-3) 0 var(--sp-2); }
+.bs-empty__hint { font-size: var(--fs-12); color: var(--ink-400); margin-bottom: var(--sp-4); }
+.bs-empty.is-disabled { opacity: .55; }
+.bs-empty.is-loading .bs-empty__art,
+.bs-empty.is-loading .bs-empty__text,
+.bs-empty.is-loading .bs-empty__hint { background: var(--butter-100); border-radius: var(--sp-2); color: transparent; }
+.bs-empty.is-loading .bs-empty__art { border-radius: var(--radius-card); }
+.bs-empty.is-loading .bs-empty__text { height: 20px; width: 45%; margin: var(--sp-3) auto var(--sp-2); }
+.bs-empty.is-loading .bs-empty__hint { height: 12px; width: 35%; margin: 0 auto var(--sp-4); }
+
+/* ---------- 7. BottomNav 底部导航（5 项，中间主行动按钮） ---------- */
+.bs-nav { position: sticky; bottom: 0; z-index: var(--z-nav); display: grid;
+  grid-template-columns: repeat(5, 1fr); align-items: end; gap: var(--sp-1);
+  background: var(--butter-surface); border-top: 1px solid var(--line);
+  padding: var(--sp-2) var(--sp-4); }
+.bs-nav__item { appearance: none; border: 0; background: transparent; cursor: pointer;
+  min-height: var(--tap-min); display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2px; color: var(--ink-400); font-family: var(--font-sans);
+  font-size: var(--fs-12); border-radius: var(--radius-card); transition: color var(--dur) var(--ease); }
+.bs-nav__item:hover, .bs-nav__item.is-hover { color: var(--ink-600); }
+.bs-nav__item:active, .bs-nav__item.is-pressed { transform: scale(var(--press-scale)); }
+.bs-nav__item.is-active { color: var(--ink-900); }
+.bs-nav__item.is-disabled { opacity: .5; cursor: not-allowed; }
+.bs-nav__dot { width: var(--nav-dot); height: var(--nav-dot); border-radius: var(--radius-round);
+  background: var(--butter-300); }
+.bs-nav__fab { width: var(--nav-fab); height: var(--nav-fab); border-radius: var(--radius-round);
+  background: var(--butter-300); color: var(--ink-900); border: 0; cursor: pointer;
+  display: grid; place-items: center; font-size: var(--fs-24);
+  box-shadow: var(--shadow-float); justify-self: center;
+  transition: background var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.bs-nav__fab:hover, .bs-nav__fab.is-hover { background: var(--butter-200); }
+.bs-nav__fab:active, .bs-nav__fab.is-pressed { background: var(--butter-500); transform: scale(var(--press-scale)); }
+.bs-nav__fab.is-disabled { background: var(--butter-100); color: var(--ink-400); cursor: not-allowed; }
+.bs-nav__fab.is-loading { cursor: progress; }
+
+/* ---------- 8. Dialog 弹窗 ---------- */
+.bs-dialog-mask { position: fixed; inset: 0; z-index: var(--z-modal); background: var(--overlay-mask);
+  display: flex; align-items: flex-end; justify-content: center; }
+.bs-dialog { width: min(420px, 100%); background: var(--butter-surface);
+  border-radius: var(--radius-lg); padding: var(--sp-6); box-shadow: var(--shadow-float);
+  transform: translateY(0); transition: transform var(--dur-modal) var(--ease); }
+.bs-dialog--enter { transform: translateY(100%); }
+.bs-dialog__title { margin: 0 0 var(--sp-2); font-size: var(--fs-16); font-weight: var(--fw-semibold); color: var(--ink-900); }
+.bs-dialog__body { margin: 0 0 var(--sp-6); font-size: var(--fs-14); color: var(--ink-600); }
+.bs-dialog__actions { display: flex; gap: var(--sp-2); justify-content: flex-end; }
+.bs-dialog.is-disabled { opacity: .6; pointer-events: none; }
+.bs-dialog.is-loading .bs-dialog__body { color: transparent; background: var(--butter-100);
+  border-radius: var(--sp-1); height: 16px; width: 70%; }
+
+/* 预览页小工具 */
+.bs-preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--sp-3); }
+.bs-preview-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.bs-preview-label { font-size: var(--fs-12); color: var(--ink-400); margin-bottom: var(--sp-2); }

@@ -1,0 +1,764 @@
+/* ============================================================
+   Soft Glass — 9 个业务页视觉套用层（第 3 轮）
+   作用域：body[data-theme="glass"]，Butter Soft 主题完全不受影响。
+   仅改外观：所有颜色/投影/圆角/字号引用 tokens-glass.css 变量；
+   不改任何 DOM 结构、事件绑定、数据字段与业务逻辑。
+   ============================================================ */
+
+body[data-theme="glass"] {
+  font-family: var(--glass-font);
+  font-size: var(--gfs-14);
+  font-weight: var(--fw-450);
+  line-height: var(--glh-body);
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+/* ---------- 全局骨架：左侧玻璃导航 + 悬浮顶栏 ---------- */
+body[data-theme="glass"] .app-shell { background: var(--canvas); }
+
+body[data-theme="glass"] .sidebar {
+  background: var(--card);
+  border-right: 1px solid var(--glass-line);
+  box-shadow: var(--shadow-l1);
+  padding: var(--gsp-24) var(--gsp-12);
+}
+
+body[data-theme="glass"] .brand {
+  font-family: var(--glass-font);
+  font-size: var(--gfs-20);
+  font-weight: var(--fw-600);
+  letter-spacing: var(--gls-hero);
+  color: var(--ink);
+  padding: var(--gsp-4) var(--gsp-16) var(--gsp-24);
+}
+body[data-theme="glass"] .brand-row .brand { padding: 0; font-size: var(--gfs-16); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+body[data-theme="glass"] .nav-collapse-toggle,
+body[data-theme="glass"] .nav-manage-toggle { flex: none; }
+
+body[data-theme="glass"] .nav { gap: var(--gsp-4); }
+
+body[data-theme="glass"] .nav button {
+  min-height: var(--gtap);
+  padding: 0 var(--gsp-16);
+  border-radius: var(--gradius-pill);
+  color: var(--ink-2);
+  font-size: var(--gfs-14);
+  font-weight: var(--fw-500);
+}
+
+body[data-theme="glass"] .nav button:hover { background: var(--canvas); color: var(--ink); }
+body[data-theme="glass"] .nav button.active { background: var(--ink); color: var(--card); }
+
+body[data-theme="glass"] .topbar {
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--glass-line);
+  box-shadow: var(--shadow-l1);
+  padding: var(--gsp-12) var(--gsp-24);
+}
+
+body[data-theme="glass"] .today-label { color: var(--ink-2); font-size: var(--gfs-14); }
+
+body[data-theme="glass"] .topbar-actions { gap: var(--gsp-12); }
+
+/* 保存状态：状态 chip（mint / sun / rose） */
+body[data-theme="glass"] .save-status {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gsp-8);
+  min-height: var(--gtap);
+  padding: 0 var(--gsp-16);
+  border-radius: var(--gradius-pill);
+  background: var(--mint-15);
+  color: var(--mint-ink);
+  font-size: var(--gfs-11);
+  font-weight: var(--fw-500);
+}
+body[data-theme="glass"] .save-status::before {
+  content: "";
+  width: var(--gdot);
+  height: var(--gdot);
+  border-radius: var(--gradius-pill);
+  background: var(--mint);
+  flex: 0 0 auto;
+}
+body[data-theme="glass"] .save-status[data-state="saving"] { background: var(--sun-15); color: var(--sun-ink); }
+body[data-theme="glass"] .save-status[data-state="saving"]::before { background: var(--sun); }
+body[data-theme="glass"] .save-status[data-state="error"] { background: var(--rose-15); color: var(--rose-ink); }
+body[data-theme="glass"] .save-status[data-state="error"]::before { background: var(--rose); }
+
+/* 风格切换按钮：玻璃胶囊 */
+body[data-theme="glass"] .theme-toggle {
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--gradius-pill);
+  min-height: var(--gtap);
+  padding: 0 var(--gsp-16);
+  color: var(--ink-2);
+  font-family: var(--glass-font);
+  font-size: var(--gfs-11);
+}
+body[data-theme="glass"] .theme-toggle:hover { background: var(--card); color: var(--ink); }
+
+body[data-theme="glass"] .view { background: var(--canvas); padding: var(--gsp-24) var(--gpage) var(--gsp-32); }
+
+body[data-theme="glass"] .page-title {
+  font-family: var(--glass-font);
+  font-size: var(--gfs-20);
+  font-weight: var(--fw-600);
+  letter-spacing: var(--gls-hero);
+  line-height: var(--glh-hero);
+  color: var(--ink);
+  margin: 0 0 var(--gsp-24);
+}
+
+/* 非首页模块：少量柔蓝点缀，仅标题短线与卡片圆点；首页渐变保持原样 */
+body[data-theme="glass"] #view:not([data-page="home"]) .page-title {
+  position: relative;
+  padding-bottom: var(--gsp-8);
+}
+body[data-theme="glass"] #view:not([data-page="home"]) .page-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: var(--gradius-pill);
+  background: var(--accent-blue);
+}
+body[data-theme="glass"] #view:not([data-page="home"]) .card h3::before {
+  content: "";
+  display: inline-block;
+  width: var(--gdot);
+  height: var(--gdot);
+  margin-right: var(--gsp-8);
+  border-radius: var(--gradius-pill);
+  background: var(--accent-blue);
+  vertical-align: middle;
+}
+
+/* 逐页挑选：每页 1–2 个关键元素改为蓝色，避开收入绿/支出红与 mint/rose/sun 状态色 */
+body[data-theme="glass"] #view[data-page="today"] #np-add,
+body[data-theme="glass"] #view[data-page="cet4"] #ms-add,
+body[data-theme="glass"] #view[data-page="savings"] #r-add,
+body[data-theme="glass"] #view[data-page="python"] #py-addchapter,
+body[data-theme="glass"] #view[data-page="pet"] #pet-add,
+body[data-theme="glass"] #view[data-page="diet"] #inv-add,
+body[data-theme="glass"] #view[data-page="todos"] #t-add,
+body[data-theme="glass"] #view[data-page="settings"] #set-backup {
+  background: var(--accent-blue-strong);
+  border-color: var(--accent-blue-strong);
+  color: var(--card);
+}
+body[data-theme="glass"] #view[data-page="today"] #np-add:hover,
+body[data-theme="glass"] #view[data-page="cet4"] #ms-add:hover,
+body[data-theme="glass"] #view[data-page="savings"] #r-add:hover,
+body[data-theme="glass"] #view[data-page="python"] #py-addchapter:hover,
+body[data-theme="glass"] #view[data-page="pet"] #pet-add:hover,
+body[data-theme="glass"] #view[data-page="diet"] #inv-add:hover,
+body[data-theme="glass"] #view[data-page="todos"] #t-add:hover,
+body[data-theme="glass"] #view[data-page="settings"] #set-backup:hover {
+  filter: brightness(.92);
+}
+body[data-theme="glass"] #view[data-page="today"] #np-add:active,
+body[data-theme="glass"] #view[data-page="cet4"] #ms-add:active,
+body[data-theme="glass"] #view[data-page="savings"] #r-add:active,
+body[data-theme="glass"] #view[data-page="python"] #py-addchapter:active,
+body[data-theme="glass"] #view[data-page="pet"] #pet-add:active,
+body[data-theme="glass"] #view[data-page="diet"] #inv-add:active,
+body[data-theme="glass"] #view[data-page="todos"] #t-add:active,
+body[data-theme="glass"] #view[data-page="settings"] #set-backup:active {
+  transform: scale(var(--gpress-scale));
+  box-shadow: var(--shadow-none);
+}
+body[data-theme="glass"] #view[data-page="cet4"] .stack > .card:first-child .metric,
+body[data-theme="glass"] #view[data-page="savings"] .grid-3 .card:nth-child(2) .metric,
+body[data-theme="glass"] #view[data-page="python"] .stack > .grid-3 .card:nth-child(3) .metric,
+body[data-theme="glass"] #view[data-page="diet"] .stack > .card:first-child .metric,
+body[data-theme="glass"] #view[data-page="todos"] .stack > .card:first-child .metric,
+body[data-theme="glass"] #view[data-page="settings"] .stack > .card:first-child > .kv:first-of-type strong {
+  color: var(--accent-blue-strong);
+}
+body[data-theme="glass"] #view[data-page="pet"] .pet-stage { border-color: var(--accent-blue); }
+
+/* ---------- 学习计划 MiniChart：复用组件库，仅 Soft Glass 显示 ---------- */
+body[data-theme="butter"] .glass-learning-chart { display: none; }
+
+body[data-theme="glass"] .glass-learning-chart {
+  background: var(--card);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--gradius-lg);
+  box-shadow: var(--shadow-l1);
+  padding: var(--gsp-24);
+}
+body[data-theme="glass"] .glass-learning-chart__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gsp-12);
+  margin-bottom: var(--gsp-16);
+}
+body[data-theme="glass"] .glass-learning-chart__title {
+  font-size: var(--gfs-20);
+  font-weight: var(--fw-600);
+  letter-spacing: var(--gls-hero);
+  color: var(--ink);
+}
+body[data-theme="glass"] .glass-learning-chart__hint {
+  font-size: var(--gfs-11);
+  font-weight: var(--fw-500);
+  color: var(--ink-3);
+}
+body[data-theme="glass"] .glass-learning-chart .g-mini-chart {
+  background: transparent;
+  box-shadow: var(--shadow-none);
+  padding: 0;
+}
+
+/* ---------- 布局：4pt 栅格，16px 卡片间距 ---------- */
+body[data-theme="glass"] .stack { gap: var(--gcard-gap); }
+body[data-theme="glass"] .grid-2,
+body[data-theme="glass"] .grid-3 { gap: var(--gcard-gap); }
+body[data-theme="glass"] .row,
+body[data-theme="glass"] .spread,
+body[data-theme="glass"] .form-row { gap: var(--gsp-12); }
+body[data-theme="glass"] .divider { background: var(--glass-line); }
+
+/* ---------- 白卡：L1 投影 + 28 圆角，取代描边分割 ---------- */
+body[data-theme="glass"] .card {
+  background: var(--card);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--gradius-lg);
+  box-shadow: var(--shadow-l1);
+  padding: var(--gsp-24);
+}
+body[data-theme="glass"] .card h3 {
+  font-size: var(--gfs-20);
+  font-weight: var(--fw-600);
+  letter-spacing: var(--gls-hero);
+  line-height: var(--glh-hero);
+  color: var(--ink);
+  margin: 0 0 var(--gsp-16);
+}
+
+/* ---------- 极大极小字号：数字 44 / 标签 11 / 正文 14 / 标题 20 ---------- */
+body[data-theme="glass"] .metric,
+body[data-theme="glass"] .bs-card__value,
+body[data-theme="glass"] .g-big-number__value {
+  font-size: var(--gfs-44);
+  font-weight: var(--fw-600);
+  letter-spacing: var(--gls-hero);
+  line-height: var(--glh-hero);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+body[data-theme="glass"] .metric-label,
+body[data-theme="glass"] .bs-card__label,
+body[data-theme="glass"] .muted,
+body[data-theme="glass"] .bs-card__hint {
+  font-size: var(--gfs-11);
+  font-weight: var(--fw-500);
+  color: var(--ink-3);
+  line-height: var(--glh-body);
+}
+body[data-theme="glass"] .kv { padding: var(--gsp-12) 0; color: var(--ink-2); font-size: var(--gfs-14); }
+body[data-theme="glass"] .kv strong { color: var(--ink); font-weight: var(--fw-600); font-variant-numeric: tabular-nums; }
+body[data-theme="glass"] .done-text { color: var(--ink-3); text-decoration: line-through; }
+
+/* 收入绿 / 支出珊瑚红：用户偏好，切换主题时保持不变 */
+body[data-theme="glass"] [style*="var(--success)"] { color: var(--income-green); }
+body[data-theme="glass"] [style*="var(--danger)"] { color: var(--accent-coral); }
+
+/* ---------- 按钮：深墨主 CTA / 玻璃次级 / 状态色危险 ---------- */
+body[data-theme="glass"] .btn {
+  appearance: none;
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+  color: var(--ink);
+  border-radius: var(--gradius-pill);
+  min-height: var(--gtap);
+  padding: 0 var(--gsp-16);
+  font-family: var(--glass-font);
+  font-size: var(--gfs-14);
+  font-weight: var(--fw-500);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gsp-8);
+  box-shadow: var(--shadow-none);
+  transition: transform var(--gdur-press) var(--gease-card), box-shadow var(--gdur-press) var(--gease-card), filter var(--gdur-press) var(--gease-card);
+}
+body[data-theme="glass"] .btn:hover { filter: brightness(.98); box-shadow: var(--shadow-l1); }
+body[data-theme="glass"] .btn:active { transform: scale(var(--gpress-scale)); box-shadow: var(--shadow-none); }
+body[data-theme="glass"] .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+body[data-theme="glass"] .btn.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--card);
+  min-height: var(--gbtn-h);
+  padding: 0 var(--gsp-24);
+}
+body[data-theme="glass"] .btn.primary:hover { background: var(--ink-2); border-color: var(--ink-2); color: var(--card); }
+body[data-theme="glass"] .btn.primary:active { background: var(--ink); color: var(--card); }
+body[data-theme="glass"] .btn.primary:disabled { background: var(--ink-3); border-color: var(--ink-3); color: var(--card); }
+
+body[data-theme="glass"] .btn.danger { background: var(--rose-15); color: var(--rose-ink); border-color: var(--glass-line); }
+body[data-theme="glass"] .btn.danger:hover { background: var(--rose-15); color: var(--rose-ink); }
+body[data-theme="glass"] .btn.small { min-height: var(--gtap); padding: 0 var(--gsp-12); font-size: var(--gfs-11); }
+
+/* Butter 组件库按钮在 Glass 下同步为深墨 CTA */
+body[data-theme="glass"] .bs-btn {
+  border-radius: var(--gradius-pill);
+  min-height: var(--gtap);
+  font-family: var(--glass-font);
+  font-size: var(--gfs-14);
+  font-weight: var(--fw-500);
+}
+body[data-theme="glass"] .bs-btn--primary { background: var(--ink); color: var(--card); min-height: var(--gbtn-h); }
+body[data-theme="glass"] .bs-btn--primary:hover,
+body[data-theme="glass"] .bs-btn--primary.is-hover { background: var(--ink-2); color: var(--card); }
+body[data-theme="glass"] .bs-btn--primary:active,
+body[data-theme="glass"] .bs-btn--primary.is-pressed { background: var(--ink); color: var(--card); }
+body[data-theme="glass"] .bs-btn--secondary,
+body[data-theme="glass"] .bs-btn--danger { background: var(--glass); border: 1px solid var(--glass-line); color: var(--ink); }
+body[data-theme="glass"] .bs-btn--danger { background: var(--rose-15); color: var(--rose-ink); }
+body[data-theme="glass"] .bs-btn--lg { min-height: var(--gbtn-h); }
+body[data-theme="glass"] .bs-btn--sm { min-height: var(--gtap); font-size: var(--gfs-11); }
+body[data-theme="glass"] .bs-btn:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+
+/* ---------- 输入控件：玻璃填充 + 20 圆角 ---------- */
+body[data-theme="glass"] input[type="text"],
+body[data-theme="glass"] input[type="number"],
+body[data-theme="glass"] input[type="date"],
+body[data-theme="glass"] input[type="time"],
+body[data-theme="glass"] select,
+body[data-theme="glass"] textarea {
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--gradius-md);
+  color: var(--ink);
+  font-family: var(--glass-font);
+  font-size: var(--gfs-14);
+  padding: var(--gsp-12) var(--gsp-16);
+  min-height: var(--gtap);
+  transition: border-color var(--gdur-press) var(--gease-card), box-shadow var(--gdur-press) var(--gease-card);
+}
+body[data-theme="glass"] input[type="text"]:focus,
+body[data-theme="glass"] input[type="number"]:focus,
+body[data-theme="glass"] input[type="date"]:focus,
+body[data-theme="glass"] input[type="time"]:focus,
+body[data-theme="glass"] select:focus,
+body[data-theme="glass"] textarea:focus {
+  outline: 0;
+  border-color: var(--mint);
+  box-shadow: var(--shadow-l1);
+}
+body[data-theme="glass"] input::placeholder,
+body[data-theme="glass"] textarea::placeholder { color: var(--ink-3); }
+body[data-theme="glass"] input[type="checkbox"] { accent-color: var(--mint-ink); cursor: pointer; }
+body[data-theme="glass"] input[type="range"] { accent-color: var(--ink); cursor: pointer; }
+body[data-theme="glass"] textarea { min-height: 96px; resize: vertical; }
+
+/* ---------- 状态 chip：mint / sun / rose 三色 ---------- */
+body[data-theme="glass"] .tag,
+body[data-theme="glass"] .bs-tag,
+body[data-theme="glass"] .bs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gsp-8);
+  min-height: var(--gsp-32);
+  padding: var(--gsp-4) var(--gsp-12);
+  border-radius: var(--gradius-pill);
+  background: var(--canvas);
+  border: 1px solid var(--glass-line);
+  color: var(--ink-2);
+  font-family: var(--glass-font);
+  font-size: var(--gfs-11);
+  font-weight: var(--fw-500);
+  white-space: nowrap;
+}
+body[data-theme="glass"] .tag.high,
+body[data-theme="glass"] .bs-tag--high,
+body[data-theme="glass"] .bs-tag--progress { background: var(--sun-15); color: var(--sun-ink); border-color: var(--glass-line); }
+body[data-theme="glass"] .tag.low,
+body[data-theme="glass"] .bs-tag--low { background: var(--canvas); color: var(--ink-3); }
+body[data-theme="glass"] .tag.repeat { background: var(--mint-15); color: var(--mint-ink); }
+body[data-theme="glass"] .bs-chip:hover { color: var(--ink); border-color: var(--mint); }
+body[data-theme="glass"] .bs-chip.is-active { background: var(--ink); color: var(--card); border-color: var(--ink); }
+
+/* ---------- 细进度条：6px，无网格，关键点 6px 圆点 ---------- */
+body[data-theme="glass"] .bar,
+body[data-theme="glass"] .bs-progress,
+body[data-theme="glass"] .overview-progress .bar {
+  height: var(--gbar-h);
+  border-radius: var(--gradius-pill);
+  background: var(--canvas);
+  overflow: visible;
+}
+body[data-theme="glass"] .bar > span,
+body[data-theme="glass"] .bs-progress > span {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: var(--gradius-pill);
+  background: var(--mint);
+}
+body[data-theme="glass"] .bar > span::after,
+body[data-theme="glass"] .bs-progress > span::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translate(50%, -50%);
+  width: var(--gdot);
+  height: var(--gdot);
+  border-radius: var(--gradius-pill);
+  background: var(--mint-ink);
+}
+body[data-theme="glass"] .stat-line { gap: var(--gsp-12); margin: var(--gsp-12) 0; }
+body[data-theme="glass"] .stat-line span.label { width: 64px; color: var(--ink-2); font-size: var(--gfs-11); }
+
+/* ---------- 列表：白卡内无逐行分割线，悬停玻璃底 ---------- */
+body[data-theme="glass"] .list,
+body[data-theme="glass"] .bs-list {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+body[data-theme="glass"] .list-item,
+body[data-theme="glass"] .bs-list-item {
+  min-height: var(--gtap);
+  padding: var(--gsp-12) var(--gsp-16);
+  border: 0;
+  border-radius: var(--gradius-md);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--gfs-14);
+}
+body[data-theme="glass"] .list-item:hover,
+body[data-theme="glass"] .bs-list-item:hover,
+body[data-theme="glass"] .bs-list-item.is-hover { background: var(--glass); }
+body[data-theme="glass"] .list-item .grow,
+body[data-theme="glass"] .bs-list-item__body { color: var(--ink); }
+body[data-theme="glass"] .bs-list-item__title { color: var(--ink); font-size: var(--gfs-14); }
+body[data-theme="glass"] .bs-list-item__desc { color: var(--ink-3); font-size: var(--gfs-11); }
+
+/* ---------- 筛选标签 / 提示 / 空状态 / 弹窗 ---------- */
+body[data-theme="glass"] .tabs { gap: var(--gsp-8); margin-bottom: var(--gsp-16); }
+body[data-theme="glass"] .tabs button {
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+  color: var(--ink-2);
+  border-radius: var(--gradius-pill);
+  min-height: var(--gtap);
+  padding: 0 var(--gsp-16);
+  font-family: var(--glass-font);
+  font-size: var(--gfs-11);
+}
+body[data-theme="glass"] .tabs button.active { background: var(--ink); border-color: var(--ink); color: var(--card); }
+body[data-theme="glass"] .notice { background: var(--sun-15); color: var(--sun-ink); border-radius: var(--gradius-md); font-size: var(--gfs-14); }
+body[data-theme="glass"] .empty,
+body[data-theme="glass"] .bs-empty { color: var(--ink-3); font-size: var(--gfs-14); padding: var(--gsp-32) var(--gsp-16); }
+body[data-theme="glass"] .modal {
+  background: var(--card);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--gradius-lg);
+  box-shadow: var(--shadow-l2);
+  padding: var(--gsp-32);
+}
+body[data-theme="glass"] .modal-backdrop { background: var(--glass); backdrop-filter: blur(24px); }
+body[data-theme="glass"] .bs-dialog {
+  background: var(--card);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--gradius-lg);
+  box-shadow: var(--shadow-l2);
+}
+body[data-theme="glass"] .bs-dialog__title { color: var(--ink); font-size: var(--gfs-20); letter-spacing: var(--gls-hero); }
+body[data-theme="glass"] .bs-dialog__body { color: var(--ink-2); font-size: var(--gfs-14); }
+
+/* ============================================================
+   页面 1 / 9：首页总览 — HeroCard 渐变 + 白卡上浮 + 巨大数字
+   ============================================================ */
+body[data-theme="glass"] #view[data-page="home"] { padding: 0; background: var(--canvas); }
+body[data-theme="glass"] #view[data-page="home"] .bs-page { background: var(--canvas); padding: var(--gsp-24) var(--gpage) var(--gsp-32); }
+
+body[data-theme="glass"] #view[data-page="home"] .bs-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 calc(var(--gpage) * -1) var(--gsp-24);
+  padding: var(--gsp-32);
+  min-height: 220px;
+  border-radius: var(--gradius-lg);
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  box-shadow: var(--shadow-l1);
+}
+body[data-theme="glass"] #view[data-page="home"] .bs-hero::before,
+body[data-theme="glass"] #view[data-page="home"] .bs-hero::after {
+  content: "";
+  position: absolute;
+  border-radius: var(--gradius-md);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-line);
+}
+body[data-theme="glass"] #view[data-page="home"] .bs-hero::before {
+  right: var(--gsp-32);
+  top: var(--gsp-24);
+  width: 150px;
+  height: 190px;
+  transform: rotate(14deg);
+}
+body[data-theme="glass"] #view[data-page="home"] .bs-hero::after {
+  right: 78px;
+  top: 88px;
+  width: 150px;
+  height: 190px;
+  transform: rotate(-9deg);
+}
+body[data-theme="glass"] #view[data-page="home"] .bs-hero-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--glass-font);
+  font-size: var(--gfs-44);
+  font-weight: var(--fw-600);
+  letter-spacing: var(--gls-hero);
+  line-height: var(--glh-hero);
+  color: var(--ink);
+}
+body[data-theme="glass"] #view[data-page="home"] .bs-hero-dot {
+  width: var(--gdot);
+  height: var(--gdot);
+  background: var(--ink);
+}
+body[data-theme="glass"] #view[data-page="home"] .bs-hero-sub {
+  position: relative;
+  z-index: 1;
+  color: var(--ink-2);
+  font-size: var(--gfs-14);
+  margin-top: var(--gsp-16);
+}
+
+body[data-theme="glass"] #view[data-page="home"] .bs-focus {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(var(--gsp-24) * -1);
+  border-radius: var(--gradius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-l1);
+  border: 1px solid var(--glass-line);
+}
+body[data-theme="glass"] #view[data-page="home"] .bs-focus-count { font-size: var(--gfs-20); font-weight: var(--fw-600); letter-spacing: var(--gls-hero); }
+body[data-theme="glass"] #view[data-page="home"] .bs-progress-meta { font-size: var(--gfs-11); color: var(--ink-3); }
+body[data-theme="glass"] #view[data-page="home"] .bs-summary .bs-card {
+  border: 1px solid var(--glass-line);
+  border-radius: var(--gradius-lg);
+  box-shadow: var(--shadow-l1);
+}
+body[data-theme="glass"] #view[data-page="home"] .bs-summary:hover .bs-card { box-shadow: var(--shadow-l2); }
+body[data-theme="glass"] #view[data-page="home"] .bs-section-title { font-size: var(--gfs-20); font-weight: var(--fw-600); letter-spacing: var(--gls-hero); }
+body[data-theme="glass"] #view[data-page="home"] .bs-quick-add input[type="text"] {
+  border: 1px solid var(--glass-line);
+  border-radius: var(--gradius-md);
+  padding: var(--gsp-12) var(--gsp-16);
+  background: var(--glass);
+}
+body[data-theme="glass"] #view[data-page="home"] .bs-quick-add input[type="text"]:focus { border-color: var(--mint); border-bottom-color: var(--mint); }
+body[data-theme="glass"] #view[data-page="home"] .bs-checkbox { accent-color: var(--mint-ink); }
+
+/* ============================================================
+   页面 2 / 9：今日计划 — 状态 chip + 细进度 + 白卡列表
+   ============================================================ */
+body[data-theme="glass"] #view[data-page="today"] .stack > .card:first-child {
+  background: var(--card);
+  border-radius: var(--gradius-lg);
+  box-shadow: var(--shadow-l1);
+}
+body[data-theme="glass"] #view[data-page="today"] .spread .muted { font-size: var(--gfs-11); color: var(--ink-3); }
+body[data-theme="glass"] #view[data-page="today"] .list-item strong { color: var(--ink); font-weight: var(--fw-600); }
+
+/* ============================================================
+   页面 3 / 9：四级英语 — 完成度大数字 + 备考状态 chip
+   ============================================================ */
+body[data-theme="glass"] #view[data-page="cet4"] .stack > .card:first-child .spread .muted {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--gsp-32);
+  padding: var(--gsp-4) var(--gsp-12);
+  border-radius: var(--gradius-pill);
+  background: var(--sun-15);
+  color: var(--sun-ink);
+  font-size: var(--gfs-11);
+  font-weight: var(--fw-500);
+}
+body[data-theme="glass"] #view[data-page="cet4"] .stat-line .bar { flex: 1; }
+body[data-theme="glass"] #view[data-page="cet4"] .skill-input { width: 62px; }
+body[data-theme="glass"] #view[data-page="cet4"] .kv strong { font-size: var(--gfs-14); }
+
+/* ============================================================
+   页面 4 / 9：省钱进度 — 巨大金额 + 收入绿/支出红保持
+   ============================================================ */
+body[data-theme="glass"] #view[data-page="savings"] .grid-3 .card .metric { font-size: var(--gfs-44); }
+body[data-theme="glass"] #view[data-page="savings"] .kv strong[style*="var(--success)"],
+body[data-theme="glass"] #view[data-page="savings"] .list-item strong[style*="var(--success)"] {
+  font-size: var(--gfs-20);
+  font-weight: var(--fw-600);
+  font-variant-numeric: tabular-nums;
+  color: var(--income-green);
+}
+body[data-theme="glass"] #view[data-page="savings"] .kv strong[style*="var(--danger)"],
+body[data-theme="glass"] #view[data-page="savings"] .list-item strong[style*="var(--danger)"] {
+  font-size: var(--gfs-20);
+  font-weight: var(--fw-600);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-coral);
+}
+body[data-theme="glass"] #view[data-page="savings"] .card > h3:not(:first-child) { margin-top: var(--gsp-8); }
+
+/* ============================================================
+   页面 5 / 9：Python 学习 — 学习时长大数字 + 项目进度细条
+   ============================================================ */
+body[data-theme="glass"] #view[data-page="python"] .grid-3 .card .metric { font-size: var(--gfs-44); }
+body[data-theme="glass"] #view[data-page="python"] .list-item strong { font-variant-numeric: tabular-nums; }
+body[data-theme="glass"] #view[data-page="python"] select {
+  border-radius: var(--gradius-pill);
+  min-height: var(--gtap);
+  padding: 0 var(--gsp-12);
+}
+
+/* ============================================================
+   页面 6 / 9：电子宠物 — 玻璃舞台，原图静态展示与拖拽不变
+   ============================================================ */
+body[data-theme="glass"] #view[data-page="pet"] .pet-stage {
+  background: var(--card);
+  border-radius: var(--gradius-lg);
+  box-shadow: var(--shadow-l1);
+}
+body[data-theme="glass"] #view[data-page="pet"] .pet-canvas {
+  background: linear-gradient(
+    to bottom,
+    var(--sky-from) 0%,
+    var(--sky-to) 62%,
+    var(--grass) 62%,
+    var(--grass-deep) 100%
+  );
+  border: 1px solid var(--glass-line);
+  border-radius: var(--gradius-md);
+}
+/* 两朵静态白云：纯 CSS 形状，不引入图片/联网资源，也不参与拖拽命中 */
+body[data-theme="glass"] #view[data-page="pet"] .pet-canvas::before,
+body[data-theme="glass"] #view[data-page="pet"] .pet-canvas::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  background: var(--cloud);
+  border-radius: var(--gradius-pill);
+  pointer-events: none;
+}
+body[data-theme="glass"] #view[data-page="pet"] .pet-canvas::before {
+  left: 12%;
+  top: 16%;
+  width: 72px;
+  height: 20px;
+  box-shadow: 28px -12px 0 4px var(--cloud), 56px 0 0 0 var(--cloud);
+}
+body[data-theme="glass"] #view[data-page="pet"] .pet-canvas::after {
+  right: 14%;
+  top: 24%;
+  width: 56px;
+  height: 16px;
+  box-shadow: 22px -10px 0 3px var(--cloud), 44px 2px 0 0 var(--cloud);
+}
+body[data-theme="glass"] #view[data-page="pet"] .pet-room { display: none; }
+body[data-theme="glass"] #view[data-page="pet"] .pet-scene { background: transparent; z-index: 1; }
+body[data-theme="glass"] #view[data-page="pet"] .pet-photo { object-fit: contain; }
+body[data-theme="glass"] #view[data-page="pet"] .pet-zoom input[type="range"] { accent-color: var(--accent-blue-strong); }
+body[data-theme="glass"] #view[data-page="pet"] .pet-zoom label,
+body[data-theme="glass"] #view[data-page="pet"] .pet-zoom span { font-size: var(--gfs-14); color: var(--ink-2); }
+body[data-theme="glass"] #view[data-page="pet"] .pet-scale-row { font-size: var(--gfs-11); color: var(--ink-2); }
+body[data-theme="glass"] #view[data-page="pet"] .pet-scale-row input[type="range"] { accent-color: var(--accent-blue-strong); }
+body[data-theme="glass"] #view[data-page="pet"] .pet-scale-val { color: var(--ink-2); font-size: var(--gfs-11); }
+body[data-theme="glass"] #view[data-page="pet"] .pet-roster-item {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--gradius-md);
+  box-shadow: var(--shadow-none);
+}
+body[data-theme="glass"] #view[data-page="pet"] .pet-roster-item.active {
+  background: var(--mint-15);
+  border-color: var(--mint);
+}
+body[data-theme="glass"] #view[data-page="pet"] .pet-roster-name { color: var(--ink); font-weight: var(--fw-600); }
+body[data-theme="glass"] #view[data-page="pet"] .pet-intro,
+body[data-theme="glass"] #view[data-page="pet"] .pet-name-field { border-top-color: var(--glass-line); }
+
+/* ============================================================
+   页面 7 / 9：饮食计划 — 热量状态 chip + 预算提醒
+   ============================================================ */
+body[data-theme="glass"] #view[data-page="diet"] .metric { font-size: var(--gfs-44); }
+body[data-theme="glass"] #view[data-page="diet"] .notice {
+  background: var(--sun-15);
+  color: var(--sun-ink);
+  border-radius: var(--gradius-md);
+}
+body[data-theme="glass"] #view[data-page="diet"] .tag.high { background: var(--sun-15); color: var(--sun-ink); }
+body[data-theme="glass"] #view[data-page="diet"] .bar > span { background: var(--mint); }
+
+/* ============================================================
+   页面 8 / 9：待办任务 — 巨大未完成数 + 筛选胶囊
+   ============================================================ */
+body[data-theme="glass"] #view[data-page="todos"] .metric { font-size: var(--gfs-44); }
+body[data-theme="glass"] #view[data-page="todos"] .tabs button.active { background: var(--ink); color: var(--card); }
+
+/* ============================================================
+   页面 9 / 9：数据与设置 — 本地状态 chip + 备份 CTA
+   ============================================================ */
+body[data-theme="glass"] #view[data-page="settings"] .kv strong { font-size: var(--gfs-14); color: var(--ink); }
+body[data-theme="glass"] #view[data-page="settings"] #set-result {
+  background: var(--mint-15);
+  color: var(--mint-ink);
+  border-radius: var(--gradius-md);
+  padding: var(--gsp-12) var(--gsp-16);
+  font-size: var(--gfs-11);
+}
+body[data-theme="glass"] #view[data-page="settings"] input[type="file"] { display: none; }
+
+/* ---------- 响应式：保持 4pt 栅格，窄屏单列 ---------- */
+@media (max-width: 900px) {
+  body[data-theme="glass"] .grid-2,
+  body[data-theme="glass"] .grid-3,
+  body[data-theme="glass"] .bs-grid-2,
+  body[data-theme="glass"] .bs-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  body[data-theme="glass"]:not([data-nav-collapsed="true"]) .sidebar { width: 100%; height: auto; position: static; }
+  body[data-theme="glass"]:not([data-nav-collapsed="true"]) .app-shell { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 折叠态优先级高于窄屏单列规则，保证小屏也能收成窄侧栏 */
+body[data-theme="glass"][data-nav-collapsed="true"] .app-shell { grid-template-columns: 56px 1fr; }
+body[data-theme="glass"][data-nav-collapsed="true"] .sidebar { width: 56px; height: 100vh; position: sticky; padding: var(--gsp-24) var(--gsp-8); }
+body[data-theme="glass"][data-nav-collapsed="true"] .brand { display: none; }
+body[data-theme="glass"][data-nav-collapsed="true"] .brand-row { justify-content: center; }
+body[data-theme="glass"][data-nav-collapsed="true"] .nav button { padding: 0; text-align: center; font-size: var(--gfs-16); }
+
+/* 手机端：侧栏完全隐藏，走底部导航（压过上面的折叠态窄侧栏规则） */
+@media (max-width: 720px) {
+  body[data-theme="glass"] .sidebar { display: none !important; }
+  body[data-theme="glass"] .app-shell { display: block; background: var(--canvas); }
+  body[data-theme="glass"] .mobile-nav {
+    background: var(--glass);
+    border-top-color: var(--glass-line);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  body[data-theme="glass"] .mobile-nav-item.active {
+    background: var(--mint-15);
+    color: var(--ink);
+  }
+}

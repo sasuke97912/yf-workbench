@@ -1,0 +1,142 @@
+/* ============================================================
+   Soft Glass 组件库样式
+   GlassNav / StatusChip / BigNumber / MiniChart / HeroCard /
+   ChatBubble / IconButton —— 全状态（default/hover/pressed/disabled/loading）
+   颜色/投影/圆角全部引用 tokens-glass.css 变量，本文件不出现具体色值。
+   ============================================================ */
+
+.glass-comp { font-family: var(--glass-font); color: var(--ink); }
+
+/* ---------- 状态类（供静态全状态预览） ---------- */
+.glass-comp.is-hover { filter: brightness(1.04); }
+.glass-comp.is-pressed { transform: scale(var(--gpress-scale)); }
+.glass-comp.is-disabled { opacity: .5; cursor: not-allowed; pointer-events: none; }
+.glass-comp.is-loading { opacity: .6; pointer-events: none; }
+
+/* ---------- StatusChip ---------- */
+.g-status-chip {
+  display: inline-flex; align-items: center; gap: var(--gsp-8);
+  min-height: var(--gtap); padding: 0 var(--gsp-16);
+  border-radius: var(--gradius-pill); border: 0;
+  font-size: var(--gfs-11); font-weight: var(--fw-500);
+  font-family: var(--glass-font); cursor: default;
+  transition: transform var(--gdur-press) var(--gease-card), filter var(--gdur-press) var(--gease-card);
+}
+.g-status-chip .g-dot { width: var(--gdot); height: var(--gdot); border-radius: var(--gradius-pill); flex: 0 0 auto; }
+.g-status-chip--mint { background: var(--mint-15); color: var(--mint-ink); }
+.g-status-chip--mint .g-dot { background: var(--mint); }
+.g-status-chip--rose { background: var(--rose-15); color: var(--rose-ink); }
+.g-status-chip--rose .g-dot { background: var(--rose); }
+.g-status-chip--sun { background: var(--sun-15); color: var(--sun-ink); }
+.g-status-chip--sun .g-dot { background: var(--sun); }
+.g-status-chip:hover { filter: brightness(.98); }
+.g-status-chip:active { transform: scale(var(--gpress-scale)); }
+.g-status-chip.is-loading { color: transparent; }
+.g-status-chip.is-loading .g-dot { background: var(--ink-3); }
+
+/* ---------- BigNumber ---------- */
+.g-big-number { display: inline-flex; flex-direction: column; gap: var(--gsp-4); }
+.g-big-number__row { display: flex; align-items: baseline; gap: var(--gsp-4); }
+.g-big-number__value { font-size: var(--gfs-44); font-weight: var(--fw-600); letter-spacing: var(--gls-hero);
+  color: var(--ink); font-variant-numeric: tabular-nums; line-height: var(--glh-hero); }
+.g-big-number__pct { font-size: var(--gfs-11); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.g-big-number__unit { font-size: var(--gfs-11); color: var(--ink-3); }
+.g-big-number.is-loading .g-big-number__value,
+.g-big-number.is-loading .g-big-number__pct {
+  color: transparent; border-radius: var(--gradius-md); background: var(--mint-15);
+  animation: g-pulse var(--gdur-count) ease-in-out infinite alternate;
+}
+@keyframes g-pulse { from { opacity: .5; } to { opacity: 1; } }
+
+/* ---------- MiniChart ---------- */
+.g-mini-chart { background: var(--card); border-radius: var(--gradius-lg); box-shadow: var(--shadow-l1);
+  padding: var(--gsp-24); }
+.g-mini-chart__bars { display: flex; align-items: flex-end; gap: var(--gsp-12); height: 160px; }
+.g-mini-chart__col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--gsp-8);
+  height: 100%; justify-content: flex-end; }
+.g-mini-chart__bar { width: 8px; border-radius: var(--gsp-4); background: var(--mint); position: relative;
+  transition: transform var(--gdur-press) var(--gease-card); }
+.g-mini-chart__bar--alt { background: var(--hero-from); }
+.g-mini-chart__bar--warn { background: var(--sun); }
+.g-mini-chart__bar:hover { transform: scaleX(1.35); }
+.g-mini-chart__mark { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
+  width: var(--gdot); height: var(--gdot); border-radius: var(--gradius-pill); background: var(--mint-ink); }
+.g-mini-chart__cap { font-size: var(--gfs-11); color: var(--ink-3); }
+.g-mini-chart.is-loading .g-mini-chart__bar { background: var(--mint-15); }
+.g-mini-chart.is-loading .g-mini-chart__mark { background: var(--ink-3); }
+
+/* ---------- HeroCard ---------- */
+.g-hero-card { position: relative; overflow: hidden; border-radius: var(--gradius-lg);
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  padding: var(--gsp-32); box-shadow: var(--shadow-l1); min-height: 240px;
+  transition: transform var(--gdur-press) var(--gease-card), box-shadow var(--gdur-press) var(--gease-card); }
+.g-hero-card:hover { box-shadow: var(--shadow-l2); }
+.g-hero-card:active, .g-hero-card.is-pressed { transform: scale(var(--gpress-scale)); }
+.g-hero-card__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--gsp-24); }
+.g-hero-card__logo { font-size: var(--gfs-11); font-weight: var(--fw-600); letter-spacing: var(--gls-hero); color: var(--ink); }
+.g-hero-card__icons { display: flex; gap: var(--gsp-8); }
+.g-hero-card__icons svg { width: 18px; height: 18px; color: var(--ink); }
+.g-hero-card__title { font-size: var(--gfs-44); font-weight: var(--fw-600); letter-spacing: var(--gls-hero);
+  line-height: var(--glh-hero); margin: 0; color: var(--ink); }
+.g-hero-card__sub { font-size: var(--gfs-14); color: var(--ink-2); margin: var(--gsp-16) 0 0; }
+.g-hero-card__glass { position: absolute; right: var(--gsp-32); top: var(--gsp-24);
+  width: 150px; height: 190px; border-radius: var(--gradius-md);
+  transform: rotate(14deg); background: var(--glass-fill); border: 1px solid var(--glass-line); }
+.g-hero-card__glass.two { right: 78px; top: 88px; transform: rotate(-9deg); }
+.g-hero-card.is-loading .g-hero-card__title { color: transparent; background: var(--glass-fill); border-radius: var(--gradius-md); }
+
+/* ---------- ChatBubble ---------- */
+.g-chat { display: flex; flex-direction: column; gap: var(--gsp-16); }
+.g-chat__row { display: flex; }
+.g-chat__row--user { justify-content: flex-end; }
+.g-chat__row--ai { justify-content: flex-start; }
+.g-chat__bubble { max-width: 78%; border-radius: var(--gradius-lg); padding: var(--gsp-16) var(--gsp-24);
+  font-size: var(--gfs-14); }
+.g-chat__row--user .g-chat__bubble { background: var(--glass); backdrop-filter: blur(24px); color: var(--ink); }
+.g-chat__row--ai .g-chat__bubble { background: var(--card); box-shadow: var(--shadow-l1); color: var(--ink); }
+.g-chat__composer { display: flex; align-items: center; gap: var(--gsp-8);
+  border-radius: var(--gradius-pill); background: var(--glass); backdrop-filter: blur(24px);
+  box-shadow: var(--shadow-l2); padding: var(--gsp-8) var(--gsp-16); min-height: var(--gbtn-h); }
+.g-chat__composer input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  color: var(--ink); font-family: var(--glass-font); font-size: var(--gfs-14); }
+.g-chat__composer input::placeholder { color: var(--ink-3); }
+.g-chat__composer .g-icon-btn { min-height: var(--gtap); width: var(--gtap); }
+.g-chat.is-loading .g-chat__bubble { color: transparent; background: var(--mint-15); }
+
+/* ---------- IconButton ---------- */
+.g-icon-btn { display: inline-flex; align-items: center; justify-content: center;
+  width: var(--gtap); height: var(--gtap); border-radius: var(--gradius-md);
+  border: 1px solid var(--glass-line); background: var(--glass); color: var(--ink);
+  cursor: pointer; font-family: var(--glass-font);
+  transition: transform var(--gdur-press) var(--gease-card), filter var(--gdur-press) var(--gease-card); }
+.g-icon-btn svg { width: 18px; height: 18px; }
+.g-icon-btn:hover { filter: brightness(.96); }
+.g-icon-btn:active, .g-icon-btn.is-pressed { transform: scale(var(--gpress-scale)); }
+.g-icon-btn:disabled, .g-icon-btn.is-disabled { opacity: .5; cursor: not-allowed; pointer-events: none; }
+.g-icon-btn.is-loading { color: transparent; }
+
+/* ---------- GlassNav 浮动底栏 ---------- */
+.g-glass-nav { position: relative; display: flex; align-items: center; gap: var(--gsp-16);
+  left: var(--gsp-16); right: var(--gsp-16); bottom: var(--gsp-12);
+  width: calc(100% - var(--gsp-32)); box-sizing: border-box;
+  border-radius: var(--gradius-pill); background: var(--glass); backdrop-filter: blur(24px);
+  box-shadow: var(--shadow-l2); padding: var(--gsp-8) var(--gsp-16); min-height: 72px; }
+.g-glass-nav__fab { width: var(--gfab); height: var(--gfab); flex: 0 0 auto;
+  border-radius: var(--gradius-pill); border: 0; background: var(--ink); color: var(--card);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: transform var(--gdur-press) var(--gease-card), filter var(--gdur-press) var(--gease-card); }
+.g-glass-nav__fab svg { width: 22px; height: 22px; }
+.g-glass-nav__fab:hover { filter: brightness(1.18); }
+.g-glass-nav__fab:active, .g-glass-nav__fab.is-pressed { transform: scale(var(--gpress-scale)); }
+.g-glass-nav__fab:disabled, .g-glass-nav__fab.is-disabled { opacity: .5; cursor: not-allowed; pointer-events: none; }
+.g-glass-nav__items { display: flex; align-items: center; gap: var(--gsp-16); flex: 1; justify-content: space-around; }
+.g-glass-nav__item { appearance: none; border: 0; background: transparent; color: var(--ink-3);
+  min-width: var(--gtap); min-height: var(--gtap); border-radius: var(--gradius-md);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: color var(--gdur-press) var(--gease-card), transform var(--gdur-press) var(--gease-card); }
+.g-glass-nav__item svg { width: 20px; height: 20px; }
+.g-glass-nav__item.is-active { color: var(--ink); }
+.g-glass-nav__item:hover { color: var(--ink-2); }
+.g-glass-nav__item:active { transform: scale(var(--gpress-scale)); }
+.g-glass-nav__item.is-disabled { opacity: .5; cursor: not-allowed; pointer-events: none; }
+.g-glass-nav.is-loading .g-glass-nav__fab { color: transparent; }

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Butter Soft · 设计系统预览</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <style>
+    /* 预览页示范样式：颜色全部引用 token 变量，不出现任何具体色值 */
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--butter-bg); color: var(--ink-900);
+      font-family: var(--font-sans); font-size: var(--fs-14); line-height: var(--lh-cn); }
+    .sg { max-width: 960px; margin: 0 auto; padding: var(--sp-12) var(--sp-6) var(--sp-12); }
+
+    /* 品牌区 */
+    .sg-brand { display: flex; align-items: baseline; gap: var(--sp-3); margin-bottom: var(--sp-2); }
+    .sg-brand h1 { font-family: var(--font-hand); font-size: var(--fs-32); font-weight: var(--fw-medium);
+      letter-spacing: var(--ls-title); margin: 0; color: var(--ink-900); }
+    .sg-brand .dot { width: 10px; height: 10px; border-radius: var(--radius-round); background: var(--butter-300); }
+    .sg-sub { color: var(--ink-600); font-size: var(--fs-14); margin: 0 0 var(--sp-12); }
+    .sg-sub em { color: var(--ink-400); font-style: normal; }
+
+    /* 章节 */
+    .sg-section { margin-bottom: var(--sp-12); }
+    .sg-section > h2 { font-size: var(--fs-20); font-weight: var(--fw-medium); letter-spacing: var(--ls-title);
+      margin: 0 0 var(--sp-4); }
+    .sg-note { font-size: var(--fs-12); color: var(--ink-400); margin: 0 0 var(--sp-4); }
+
+    /* 色板 */
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-3); }
+    .swatch { border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; background: var(--butter-surface); }
+    .swatch .chip { height: 72px; }
+    .swatch .meta { padding: var(--sp-2) var(--sp-3); }
+    .swatch .meta b { display: block; font-size: var(--fs-12); font-weight: var(--fw-semibold); color: var(--ink-900); }
+    .swatch .meta span { font-size: var(--fs-12); color: var(--ink-400); font-variant-numeric: tabular-nums; }
+    .swatch.accent .meta b::after { content: " · 强调色"; color: var(--ink-600); font-weight: var(--fw-regular); }
+
+    /* 字阶 */
+    .type-row { display: flex; align-items: baseline; gap: var(--sp-4); padding: var(--sp-2) 0; }
+    .type-row .scale { width: 96px; flex: none; font-size: var(--fs-12); color: var(--ink-400); font-variant-numeric: tabular-nums; }
+    .type-row .sample { color: var(--ink-900); }
+    .t12 { font-size: var(--fs-12); } .t14 { font-size: var(--fs-14); }
+    .t16 { font-size: var(--fs-16); } .t20 { font-size: var(--fs-20); font-weight: var(--fw-medium); letter-spacing: var(--ls-title); }
+    .t24 { font-size: var(--fs-24); font-weight: var(--fw-medium); letter-spacing: var(--ls-title); }
+    .t32 { font-size: var(--fs-32); font-weight: var(--fw-medium); letter-spacing: var(--ls-title); }
+    .type-hand { font-family: var(--font-hand); font-size: var(--fs-24); color: var(--ink-600); }
+
+    /* 圆角 */
+    .radii { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
+    .radius-item { text-align: center; }
+    .radius-item .box { width: 88px; height: 56px; background: var(--butter-100); border: 1px solid var(--line); margin-bottom: var(--sp-2); }
+    .radius-item.round .box { width: 56px; height: 56px; border-radius: var(--radius-round); }
+    .radius-item span { font-size: var(--fs-12); color: var(--ink-400); }
+
+    /* 按钮区 */
+    .btn-grid { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: flex-end; }
+    .btn-cell { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
+    .btn-cell > span { font-size: var(--fs-12); color: var(--ink-400); }
+
+    .btn { appearance: none; border: 0; cursor: pointer; font-family: var(--font-sans);
+      font-size: var(--fs-14); font-weight: var(--fw-medium); min-height: var(--action-height);
+      padding: 0 var(--sp-4); border-radius: var(--radius-pill); transition: all var(--dur) var(--ease);
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); }
+    .btn-primary { background: var(--butter-300); color: var(--ink-900); }
+    .btn-primary:hover { background: var(--butter-200); }
+    .btn-primary:active, .btn-primary.is-pressed { background: var(--butter-500); transform: scale(var(--press-scale)); }
+    .btn-primary:disabled, .btn-primary.is-disabled { background: var(--butter-100); color: var(--ink-400); cursor: not-allowed; }
+    .btn-secondary { background: var(--butter-surface); color: var(--ink-600); border: 1px solid var(--line); }
+    .btn-secondary:hover { background: var(--butter-bg); }
+    .btn-secondary:active, .btn-secondary.is-pressed { color: var(--ink-900); background: var(--butter-bg); transform: scale(var(--press-scale)); }
+    .btn-secondary:disabled, .btn-secondary.is-disabled { color: var(--ink-400); cursor: not-allowed; }
+    .btn-danger { background: var(--butter-surface); color: var(--accent-coral); border: 1px solid var(--line); }
+    .btn-danger:hover { background: var(--butter-bg); }
+    .btn-lg { min-height: var(--action-primary); padding: 0 var(--sp-6); }
+    .btn .spinner { width: 14px; height: 14px; border-radius: var(--radius-round);
+      border: 2px solid var(--butter-200); border-top-color: var(--ink-900); animation: sg-spin 700ms linear infinite; }
+    @keyframes sg-spin { to { transform: rotate(360deg); } }
+
+    /* 卡片 */
+    .card-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-3); }
+    .card { background: var(--butter-surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--sp-4); }
+    .card-lg { border-radius: var(--radius-lg); }
+    .card .label { font-size: var(--fs-12); color: var(--ink-400); margin-bottom: var(--sp-2); }
+    .card .metric { font-size: var(--fs-24); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .card .unit { font-size: var(--fs-12); color: var(--ink-400); font-weight: var(--fw-regular); }
+    .card .delta { font-size: var(--fs-12); color: var(--ink-600); margin-top: var(--sp-2); }
+    .card .delta.up { color: var(--ink-900); }
+
+    /* 列表项：组间留白分隔，不用每行分割线 */
+    .list-group { display: flex; flex-direction: column; gap: var(--sp-4); }
+    .list { list-style: none; margin: 0; padding: 0; background: var(--butter-surface);
+      border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+    .list-item { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 0 var(--sp-4); }
+    .list-item .ico { width: 36px; height: 36px; border-radius: var(--radius-round); background: var(--butter-100);
+      display: grid; place-items: center; font-size: var(--fs-16); flex: none; }
+    .list-item .grow { flex: 1; min-width: 0; }
+    .list-item .title { font-size: var(--fs-14); color: var(--ink-900); }
+    .list-item .desc { font-size: var(--fs-12); color: var(--ink-400); }
+    .list-item .value { font-size: var(--fs-14); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; color: var(--ink-900); }
+
+    /* chip */
+    .chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+    .chip { min-height: 32px; padding: 0 var(--sp-4); border-radius: var(--radius-pill); border: 1px solid var(--line);
+      background: var(--butter-surface); color: var(--ink-600); font-size: var(--fs-12); cursor: pointer;
+      display: inline-flex; align-items: center; transition: all var(--dur) var(--ease); }
+    .chip.active { background: var(--butter-200); color: var(--ink-900); border-color: var(--butter-200); }
+
+    /* 输入行 */
+    .input-row { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0;
+      border-bottom: 1px solid var(--line); transition: border-color var(--dur) var(--ease); }
+    .input-row:focus-within { border-bottom: 2px solid var(--butter-300); }
+    .input-row label { font-size: var(--fs-14); color: var(--ink-600); flex: none; }
+    .input-row input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+      color: var(--ink-900); font-family: var(--font-sans); font-size: var(--fs-14); padding: var(--sp-2) 0; }
+    .input-row input::placeholder { color: var(--ink-400); }
+
+    /* 空状态：手绘涂鸦 SVG */
+    .empty-state { text-align: center; padding: var(--sp-8) var(--sp-4); }
+    .empty-state svg { width: 120px; height: 96px; }
+    .empty-state .line-text { font-family: var(--font-hand); font-size: var(--fs-20); color: var(--ink-600);
+      margin: var(--sp-3) 0 var(--sp-4); }
+    .empty-state .hint { font-size: var(--fs-12); color: var(--ink-400); margin-bottom: var(--sp-4); }
+
+    /* 浮层示意 */
+    .dialog-demo { background: var(--butter-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-float);
+      padding: var(--sp-6); max-width: 360px; }
+    .dialog-demo h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); font-weight: var(--fw-semibold); }
+    .dialog-demo p { margin: 0 0 var(--sp-4); font-size: var(--fs-14); color: var(--ink-600); }
+    .dialog-demo .actions { display: flex; gap: var(--sp-2); justify-content: flex-end; }
+    .overlay-strip { background: var(--overlay-mask); border-radius: var(--radius-lg); padding: var(--sp-6); display: inline-block; }
+  </style>
+</head>
+<body>
+  <div class="sg">
+    <div class="sg-brand"><h1>Butter Soft</h1><span class="dot" aria-hidden="true"></span></div>
+    <p class="sg-sub">治愈系文艺工具界面 · 单一奶油黄强调色 · <em>仅视觉预览，不接入业务逻辑</em></p>
+
+    <!-- 色板 -->
+    <section class="sg-section">
+      <h2>色彩 Color</h2>
+      <p class="sg-note">页面底暖白不用纯白；强调色仅用于选中态、主按钮、关键数字，占比不超过 5%。</p>
+      <div class="swatches" id="swatches"></div>
+    </section>
+
+    <!-- 字阶 -->
+    <section class="sg-section">
+      <h2>字阶 Type</h2>
+      <p class="sg-note">系统中文无衬线；数字等宽对齐；标题 500 字重 + 字距收紧；手写体只做点缀。</p>
+      <div class="type-row"><span class="scale">12 / base</span><span class="sample t12">今天也要好好生活呀 · 1,280</span></div>
+      <div class="type-row"><span class="scale">14 / cn 1.7</span><span class="sample t14">把日子过成喜欢的样子，慢慢来。</span></div>
+      <div class="type-row"><span class="scale">16 / base</span><span class="sample t16">今日计划 · 学习记录</span></div>
+      <div class="type-row"><span class="scale">20 / 500</span><span class="sample t20">四级英语进度</span></div>
+      <div class="type-row"><span class="scale">24 / 500</span><span class="sample t24">省钱进度</span></div>
+      <div class="type-row"><span class="scale">32 / 500</span><span class="sample t32">首页总览</span></div>
+      <div class="type-row"><span class="scale">手写点缀</span><span class="sample type-hand">慢慢来，也会很快。</span></div>
+    </section>
+
+    <!-- 圆角 -->
+    <section class="sg-section">
+      <h2>圆角 Radius</h2>
+      <p class="sg-note">按钮全圆；小卡片与输入框 12；大卡片与浮层 20；头像图标容器全圆。</p>
+      <div class="radii">
+        <div class="radius-item"><div class="box" style="border-radius: var(--radius-card)"></div><span>小卡片 12</span></div>
+        <div class="radius-item"><div class="box" style="border-radius: var(--radius-lg)"></div><span>大卡片 20</span></div>
+        <div class="radius-item"><div class="box" style="border-radius: var(--radius-pill)"></div><span>按钮 pill</span></div>
+        <div class="radius-item round"><div class="box"></div><span>图标 全圆</span></div>
+      </div>
+    </section>
+
+    <!-- 按钮五态 -->
+    <section class="sg-section">
+      <h2>按钮 Button</h2>
+      <p class="sg-note">default / hover / pressed / disabled / loading；hover 亮一档，pressed 加深并轻微收缩。</p>
+      <div class="btn-grid">
+        <div class="btn-cell"><span>主按钮 default</span><button class="btn btn-primary">保存</button></div>
+        <div class="btn-cell"><span>主按钮 hover</span><button class="btn btn-primary" style="background: var(--butter-200)">保存</button></div>
+        <div class="btn-cell"><span>主按钮 pressed</span><button class="btn btn-primary is-pressed">保存</button></div>
+        <div class="btn-cell"><span>主按钮 disabled</span><button class="btn btn-primary" disabled>保存</button></div>
+        <div class="btn-cell"><span>主按钮 loading</span><button class="btn btn-primary" disabled><span class="spinner"></span>处理中</button></div>
+        <div class="btn-cell"><span>次按钮 default</span><button class="btn btn-secondary">取消</button></div>
+        <div class="btn-cell"><span>危险按钮</span><button class="btn btn-danger">删除</button></div>
+        <div class="btn-cell"><span>底部主操作 52</span><button class="btn btn-primary btn-lg">完成今日打卡</button></div>
+      </div>
+    </section>
+
+    <!-- 数据卡片 -->
+    <section class="sg-section">
+      <h2>数据卡片 Card</h2>
+      <p class="sg-note">上标签 / 中主数字 / 下变化量；主数字等宽对齐，关键数字用 ink-900。</p>
+      <div class="card-demo">
+        <div class="card"><div class="label">本月结余</div><div class="metric">1,240 <span class="unit">元</span></div><div class="delta up">较上月 +320</div></div>
+        <div class="card"><div class="label">单词打卡</div><div class="metric">56 <span class="unit">个</span></div><div class="delta">连续 7 天</div></div>
+        <div class="card card-lg"><div class="label">Python 进度</div><div class="metric">18 <span class="unit">/ 40 章</span></div><div class="delta up">本周 +3 章</div></div>
+      </div>
+    </section>
+
+    <!-- 列表项 -->
+    <section class="sg-section">
+      <h2>列表项 ListItem</h2>
+      <p class="sg-note">高不小于 56；左图标 + 主文字 + 右数值；组间用留白分隔，不用逐行分割线。</p>
+      <div class="list-group">
+        <ul class="list">
+          <li class="list-item"><span class="ico">🌾</span><span class="grow"><div class="title">杂粮</div><div class="desc">日常主食，管饱</div></span><span class="value">×3</span></li>
+          <li class="list-item"><span class="ico">🍰</span><span class="grow"><div class="title">甜品</div><div class="desc">甜甜的开心加餐</div></span><span class="value">×1</span></li>
+          <li class="list-item"><span class="ico">🧋</span><span class="grow"><div class="title">奶茶</div><div class="desc">快乐水，幸福感拉满</div></span><span class="value">×2</span></li>
+        </ul>
+        <ul class="list">
+          <li class="list-item"><span class="ico">✓</span><span class="grow"><div class="title">背 50 个四级单词</div><div class="desc">今日计划</div></span><span class="value">已完成</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- chip 与输入行 -->
+    <section class="sg-section">
+      <h2>标签与输入 Chip / InputRow</h2>
+      <div class="chips" style="margin-bottom: var(--sp-6)">
+        <button class="chip active">全部</button><button class="chip">进行中</button><button class="chip">已完成</button><button class="chip">高优先级</button>
+      </div>
+      <div class="input-row"><label>宠物名字</label><input type="text" placeholder="给它起个名字" value="小伴"></div>
+      <div class="input-row"><label>自定义简介</label><input type="text" placeholder="写一句自定义简介"></div>
+    </section>
+
+    <!-- 空状态 -->
+    <section class="sg-section">
+      <h2>空状态 EmptyState</h2>
+      <p class="sg-note">手绘涂鸦风 SVG：2px 线条、略带抖动、单色 ink-400 + 一处奶油黄；配口语句式文案。</p>
+      <div class="card">
+        <div class="empty-state">
+          <svg viewBox="0 0 120 96" fill="none" aria-hidden="true">
+            <path d="M28 58c1-1 2-1 3 0l7 6c1 1 1 2 0 3-1 1-2 1-3 0l-7-6c-1-1-1-2 0-3z" stroke="var(--ink-400)" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M34 46c0-13 11-23 25-24 15-1 27 9 27 23 0 12-10 22-23 23-14 1-29-9-29-22z" stroke="var(--ink-400)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M46 52c4 3 9 4 14 3" stroke="var(--ink-400)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M50 36c1-1 2-1 3 0M68 37c1-1 2-1 3 0" stroke="var(--ink-400)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M60 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" fill="var(--butter-300)"/>
+          </svg>
+          <div class="line-text">这里还空空的</div>
+          <div class="hint">添加第一项，开始记录吧</div>
+          <button class="btn btn-secondary">添加一项</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 浮层与遮罩示意 -->
+    <section class="sg-section">
+      <h2>浮层 Dialog</h2>
+      <p class="sg-note">白底 20 圆角，仅浮层使用轻投影；遮罩色集中为 token。</p>
+      <div class="overlay-strip">
+        <div class="dialog-demo">
+          <h3>确认删除</h3>
+          <p>删除后无法恢复，确定继续吗？</p>
+          <div class="actions"><button class="btn btn-secondary">取消</button><button class="btn btn-danger">删除</button></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="sg-note" style="text-align: center; margin-top: var(--sp-12)">Butter Soft · 第 1 轮预览 · 颜色仅来自 tokens.css</p>
+  </div>
+
+  <script>
+    // 色板由 token 名称生成，色块颜色通过 var() 引用，页面内无具体色值。
+    const swatches = [
+      ['--butter-bg', 'butter-bg'], ['--butter-surface', 'butter-surface'],
+      ['--butter-100', 'butter-100'], ['--butter-200', 'butter-200'],
+      ['--butter-300', 'butter-300', true], ['--butter-500', 'butter-500'],
+      ['--ink-900', 'ink-900'], ['--ink-600', 'ink-600'], ['--ink-400', 'ink-400'],
+      ['--line', 'line'], ['--accent-coral', 'accent-coral'],
+    ];
+    document.getElementById('swatches').innerHTML = swatches.map(([v, name, accent]) =>
+      '<div class="swatch' + (accent ? ' accent' : '') + '">' +
+        '<div class="chip" style="background: var(' + v + ')"></div>' +
+        '<div class="meta"><b>' + name + '</b><span>var(' + v + ')</span></div>' +
+      '</div>').join('');
+  </script>
+</body>
+</html>

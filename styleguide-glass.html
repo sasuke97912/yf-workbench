@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soft Glass · 设计系统预览</title>
+  <link rel="stylesheet" href="css/tokens-glass.css">
+  <style>
+    /* 预览页示范样式：颜色全部引用 token 变量，不出现任何具体色值 */
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink);
+      font-family: var(--glass-font); font-size: var(--gfs-14); line-height: var(--glh-body); }
+    .sg { max-width: 980px; margin: 0 auto; padding: var(--gsp-24) var(--gpage) var(--gsp-32); }
+
+    /* 顶部标题行 */
+    .sg-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--gsp-16); margin-bottom: var(--gsp-24); }
+    .sg-head h1 { font-size: var(--gfs-20); font-weight: var(--fw-600); letter-spacing: var(--gls-hero); margin: 0; }
+    .sg-head span { font-size: var(--gfs-11); color: var(--ink-3); }
+    .sg-section { margin-bottom: var(--gsp-32); }
+    .sg-section > h2 { font-size: var(--gfs-20); font-weight: var(--fw-600); letter-spacing: var(--gls-hero); margin: 0 0 var(--gsp-4); }
+    .sg-note { font-size: var(--gfs-11); color: var(--ink-3); margin: 0 0 var(--gsp-16); }
+
+    /* ---- 渐变 hero ---- */
+    .hero { position: relative; overflow: hidden; border-radius: var(--gradius-lg);
+      background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+      padding: var(--gsp-32); min-height: 240px; box-shadow: var(--shadow-l1); }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--gsp-24); }
+    .hero-logo { font-size: var(--gfs-11); font-weight: var(--fw-600); letter-spacing: var(--gls-hero); color: var(--ink); }
+    .hero-icons { display: flex; gap: var(--gsp-8); }
+    .hero-icons svg { width: 18px; height: 18px; color: var(--ink); }
+    .hero h2 { font-size: var(--gfs-44); font-weight: var(--fw-600); letter-spacing: var(--gls-hero);
+      line-height: var(--glh-hero); margin: 0; max-width: 9em; color: var(--ink); }
+    .hero p { font-size: var(--gfs-14); color: var(--ink-2); margin: var(--gsp-16) 0 0; }
+    /* 半透明斜置玻璃板装饰 */
+    .glass-deco { position: absolute; right: 32px; top: 64px; width: 150px; height: 190px;
+      border-radius: var(--gradius-md); transform: rotate(14deg);
+      background: var(--glass-fill); border: 1px solid var(--glass-line); }
+    .glass-deco.two { right: 78px; top: 88px; transform: rotate(-9deg); }
+
+    /* ---- 白卡层次：从 hero 下沿压入 20px ---- */
+    .card-overlap { position: relative; margin-top: calc(var(--gsp-24) * -1); }
+    .wcard { background: var(--card); border-radius: var(--gradius-lg); box-shadow: var(--shadow-l1); padding: var(--gsp-24); }
+    .card-label { display: flex; align-items: center; justify-content: space-between; gap: var(--gsp-12); }
+    .card-label .lab { font-size: var(--gfs-11); font-weight: var(--fw-500); color: var(--ink-3); }
+    .big-number { display: flex; align-items: baseline; gap: var(--gsp-4); margin: var(--gsp-12) 0; }
+    .big-number .num { font-size: var(--gfs-44); font-weight: var(--fw-600); letter-spacing: var(--gls-hero);
+      color: var(--ink); font-variant-numeric: tabular-nums; }
+    .big-number .pct { font-size: var(--gfs-11); color: var(--ink-3); }
+    .card-foot { font-size: var(--gfs-11); color: var(--ink-2); }
+
+    /* ---- 投影对比 ---- */
+    .shadow-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gsp-16); }
+    .shadow-box { background: var(--card); border-radius: var(--gradius-md); padding: var(--gsp-24); }
+    .shadow-box.l1 { box-shadow: var(--shadow-l1); }
+    .shadow-box.l2 { box-shadow: var(--shadow-l2); }
+    .shadow-box b { display: block; font-size: var(--gfs-14); font-weight: var(--fw-600); }
+    .shadow-box span { font-size: var(--gfs-11); color: var(--ink-3); }
+
+    /* ---- CTA 三态 ---- */
+    .cta-row { display: flex; flex-wrap: wrap; gap: var(--gsp-16); align-items: center; }
+    .cta { appearance: none; border: 0; cursor: pointer; font-family: var(--glass-font);
+      min-height: var(--gbtn-h); padding: 0 var(--gsp-32); border-radius: var(--gradius-pill);
+      background: var(--ink); color: var(--card); font-size: var(--gfs-14); font-weight: var(--fw-500);
+      transition: transform var(--gdur-press) var(--gease-card), box-shadow var(--gdur-press) var(--gease-card); }
+    .cta.hover { background: var(--ink-2); }
+    .cta.pressed { transform: scale(var(--gpress-scale)); box-shadow: var(--shadow-none); }
+
+    /* ---- 状态 chip 三色 ---- */
+    .chip-row { display: flex; flex-wrap: wrap; gap: var(--gsp-12); }
+    .chip { display: inline-flex; align-items: center; gap: var(--gsp-8);
+      border-radius: var(--gradius-pill); padding: var(--gsp-8) var(--gsp-16);
+      font-size: var(--gfs-11); font-weight: var(--fw-500); }
+    .chip .dot { width: var(--gdot); height: var(--gdot); border-radius: var(--gradius-pill); }
+    .chip.mint { background: var(--mint-15); color: var(--mint-ink); }
+    .chip.mint .dot { background: var(--mint); }
+    .chip.rose { background: var(--rose-15); color: var(--rose-ink); }
+    .chip.rose .dot { background: var(--rose); }
+    .chip.sun { background: var(--sun-15); color: var(--sun-ink); }
+    .chip.sun .dot { background: var(--sun); }
+
+    /* ---- 示例柱状图：只用状态色明度层级，无网格无坐标 ---- */
+    .chart { background: var(--card); border-radius: var(--gradius-lg); box-shadow: var(--shadow-l1); padding: var(--gsp-24); }
+    .bars { display: flex; align-items: flex-end; gap: var(--gsp-12); height: 160px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--gsp-8); height: 100%; justify-content: flex-end; }
+    .bar { width: 8px; border-radius: var(--gsp-4); background: var(--mint); position: relative; }
+    .bar.alt { background: var(--hero-from); }
+    .bar .mark { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
+      width: var(--gdot); height: var(--gdot); border-radius: var(--gradius-pill); background: var(--mint-ink); }
+    .bar-col .cap { font-size: var(--gfs-11); color: var(--ink-3); }
+
+    /* ---- 字号阶梯：两极分化 ---- */
+    .type-row { display: flex; align-items: baseline; gap: var(--gsp-24); padding: var(--gsp-8) 0; }
+    .type-row .scale { width: 110px; flex: none; font-size: var(--gfs-11); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .t44 { font-size: var(--gfs-44); font-weight: var(--fw-600); letter-spacing: var(--gls-hero); }
+    .t20 { font-size: var(--gfs-20); font-weight: var(--fw-600); letter-spacing: var(--gls-hero); }
+    .t14 { font-size: var(--gfs-14); }
+    .t11 { font-size: var(--gfs-11); color: var(--ink-3); }
+  </style>
+</head>
+<body>
+  <div class="sg">
+    <div class="sg-head">
+      <h1>Soft Glass · 设计系统</h1>
+      <span>第 1 轮 · Token / Hero / 卡片 / 投影 / CTA / 状态 / 图表</span>
+    </div>
+
+    <!-- 渐变 hero -->
+    <section class="sg-section">
+      <div class="hero">
+        <div class="hero-top">
+          <span class="hero-logo">yf.</span>
+          <span class="hero-icons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-4l-.3 2.9a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.3 2.9h4l.3-2.9a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6c.1-.3.1-.7.1-1z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          </span>
+        </div>
+        <div class="glass-deco"></div>
+        <div class="glass-deco two"></div>
+        <h2>把日子<br>过成喜欢的样子</h2>
+        <p>柔蓝渐变托底 · 白色悬浮卡 · 极大极小字号</p>
+      </div>
+
+      <!-- 白卡从 hero 下沿压入 -->
+      <div class="card-overlap">
+        <div class="wcard">
+          <div class="card-label"><span class="lab">本月可用余额</span><span class="chip mint"><span class="dot"></span>状态良好</span></div>
+          <div class="big-number"><span class="num">12,840</span><span class="pct">%</span></div>
+          <div class="card-foot">较上月 +1,260 · 数字用 tabular-nums 对齐</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 投影对比 -->
+    <section class="sg-section">
+      <h2>两种投影</h2>
+      <p class="sg-note">L1 用于普通卡片，L2 用于浮层；颜色一律偏蓝，禁止纯黑与多层叠加</p>
+      <div class="shadow-row">
+        <div class="shadow-box l1"><b>L1 卡片投影</b><span>0 8px 28px · 7% 蓝</span></div>
+        <div class="shadow-box l2"><b>L2 浮层投影</b><span>0 16px 48px · 12% 蓝</span></div>
+      </div>
+    </section>
+
+    <!-- CTA 三态 -->
+    <section class="sg-section">
+      <h2>CTA 三态</h2>
+      <p class="sg-note">深墨底白字 pill · 按压轻微收缩，无弹跳</p>
+      <div class="cta-row">
+        <button class="cta" type="button">默认</button>
+        <button class="cta hover" type="button">悬停</button>
+        <button class="cta pressed" type="button">按压</button>
+      </div>
+    </section>
+
+    <!-- 状态 chip 三色 -->
+    <section class="sg-section">
+      <h2>状态 Chip 三色</h2>
+      <p class="sg-note">底色取状态色 15% 透明度，文字用深色，左侧 6px 实心圆点</p>
+      <div class="chip-row">
+        <span class="chip mint"><span class="dot"></span>完成 / 正向</span>
+        <span class="chip rose"><span class="dot"></span>风险 / 负向</span>
+        <span class="chip sun"><span class="dot"></span>待处理 / 提醒</span>
+      </div>
+    </section>
+
+    <!-- 示例柱状图 -->
+    <section class="sg-section">
+      <h2>示例柱状图</h2>
+      <p class="sg-note">柱宽 8 · 圆角 4 · 间距 12 · 无网格/坐标/tooltip，关键点用 6px 圆点</p>
+      <div class="chart">
+        <div class="bars">
+          <div class="bar-col"><div class="bar" style="height:40%"></div><span class="cap">一</span></div>
+          <div class="bar-col"><div class="bar" style="height:65%"></div><span class="cap">二</span></div>
+          <div class="bar-col"><div class="bar" style="height:52%"></div><span class="cap">三</span></div>
+          <div class="bar-col"><div class="bar alt" style="height:88%"><span class="mark"></span></div><span class="cap">四</span></div>
+          <div class="bar-col"><div class="bar" style="height:70%"></div><span class="cap">五</span></div>
+          <div class="bar-col"><div class="bar alt" style="height:46%"></div><span class="cap">六</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 字号阶梯 -->
+    <section class="sg-section">
+      <h2>字号阶梯</h2>
+      <p class="sg-note">两极分化：巨大或极小，一个视口内不超过 4 档</p>
+      <div class="type-row"><span class="scale">44 / 600</span><span class="t44">12,840</span></div>
+      <div class="type-row"><span class="scale">20 / 600</span><span class="t20">区块标题</span></div>
+      <div class="type-row"><span class="scale">14 / 450</span><span class="t14">正文说明，行高 1.6</span></div>
+      <div class="type-row"><span class="scale">11 / 500</span><span class="t11">小标签 · Unit</span></div>
+    </section>
+  </div>
+</body>
+</html>

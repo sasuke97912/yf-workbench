@@ -1,0 +1,102 @@
+/* ============================================================
+   主题切换驱动层
+   body[data-theme="butter"] → Butter Soft（默认，原样）
+   body[data-theme="glass"]  → Soft Glass（把通用别名 token 重定向到 glass token）
+   业务页只引用别名 token，因此切换时无需改动任何 JS 与事件绑定。
+   颜色全部通过 var() 引用；本文件不出现具体色值。
+   ============================================================ */
+
+/* ---------- Soft Glass 基调映射 ---------- */
+body[data-theme="glass"] {
+  --bg:            var(--canvas);
+  --surface:       var(--card);
+  --surface-2:     var(--canvas);
+  --border:        var(--canvas);
+  --text:          var(--ink);
+  --text-muted:    var(--ink-2);
+  --accent:        var(--ink);
+  --accent-soft:   var(--canvas);
+  --radius:        var(--gradius-md);
+  --radius-card:   var(--gradius-md);
+  --radius-lg:     var(--gradius-lg);
+  --font-sans:     var(--glass-font);
+  --shadow-float:  var(--shadow-l2);
+  /* 收入/支出语义色保持用户偏好：收入绿、支出珊瑚红，不随主题改变 */
+  --success:       var(--income-green);
+  --danger:        var(--accent-coral);
+
+  /* ---- 全局基调：把 Butter 原始色 token 也重定向到 Glass，
+         使首页独立样式区（.bs-page）等所有页面无需改代码即跟随主题。
+         仅改颜色基调；字号/间距/布局维持原样，避免功能与排版受影响。 ---- */
+  --butter-bg:     var(--canvas);
+  --butter-surface: var(--card);
+  --butter-100:    var(--hero-to);
+  --butter-200:    var(--hero-from);
+  --butter-300:    var(--ink);
+  --butter-500:    var(--ink-2);
+  --ink-900:       var(--ink);
+  --ink-600:       var(--ink-2);
+  --ink-400:       var(--ink-3);
+  --line:          var(--canvas);
+}
+
+/* 白卡：Soft Glass 用极轻蓝调投影代替描边分割 */
+body[data-theme="glass"] .card {
+  border-color: transparent;
+  box-shadow: var(--shadow-l1);
+}
+
+/* 主按钮：深墨底 + 白字，pill */
+body[data-theme="glass"] .btn.primary {
+  color: var(--card);
+}
+body[data-theme="glass"] .btn.primary:hover {
+  background: var(--ink-2);
+  border-color: var(--ink-2);
+  color: var(--card);
+}
+
+/* 选中导航：深墨胶囊 */
+body[data-theme="glass"] .nav button.active {
+  background: var(--ink);
+  color: var(--card);
+}
+
+/* 首页组件主按钮：深墨底 + 白字（butter-300 已重定向为深墨，文字需反向） */
+body[data-theme="glass"] .bs-btn--primary,
+body[data-theme="glass"] .btn.primary {
+  color: var(--card);
+}
+body[data-theme="glass"] .bs-btn--primary:hover,
+body[data-theme="glass"] .bs-btn--primary.is-hover,
+body[data-theme="glass"] .bs-btn--primary:active,
+body[data-theme="glass"] .bs-btn--primary.is-pressed {
+  color: var(--card);
+}
+
+/* ---------- 顶栏主题切换按钮（两主题通用） ---------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  min-height: 32px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-12);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.theme-toggle svg { width: 14px; height: 14px; flex: 0 0 auto; }
+.theme-toggle:hover { color: var(--text); background: var(--surface-2); }
+.theme-toggle:active { transform: scale(var(--press-scale)); }
+
+/* 顶栏右侧操作区：日期 / 切换 / 保存状态并排 */
+.topbar-actions { display: inline-flex; align-items: center; gap: var(--sp-3); }
+
+@media (max-width: 640px) {
+  .topbar-actions { gap: var(--sp-2); }
+}

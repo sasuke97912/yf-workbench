@@ -1,0 +1,90 @@
+/* ============================================================
+   Butter Soft — 首页总览（作用域 .bs-page，不影响其他页面）
+   颜色全部引用 token 变量。
+   ============================================================ */
+/* 仅当视图包含首页时，取消外层内边距并铺页面底；左右安全边距由 .bs-page 用 token 控制 */
+#view:has(.bs-page) { padding: 0; background: var(--butter-bg); }
+/* 首页已有 hero 标题，隐藏框架注入的重复标题 */
+#view:has(.bs-page) > .page-title { display: none; }
+/* 仅首页：左侧导航选中态改用奶油黄，与整体统一（其他页面不受影响） */
+body:has(.bs-page) .nav button.active { background: var(--butter-200); color: var(--ink-900); }
+body:has(.bs-page) .nav button:hover { background: var(--butter-100); }
+.bs-page {
+  padding: var(--sp-6) var(--sp-4) var(--sp-12);
+  background: var(--butter-bg);
+  min-height: calc(100vh - 56px);
+  color: var(--ink-900);
+}
+.bs-page * { box-sizing: border-box; }
+.bs-page input, .bs-page button { font-family: var(--font-sans); }
+
+/* 品牌区 */
+.bs-hero { margin-bottom: var(--sp-8); }
+.bs-hero-title { font-family: var(--font-hand); font-size: var(--fs-32); font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-title); line-height: var(--lh-tight); color: var(--ink-900);
+  display: flex; align-items: center; gap: var(--sp-2); }
+.bs-hero-dot { width: 10px; height: 10px; border-radius: var(--radius-round); background: var(--butter-300); }
+.bs-hero-sub { font-size: var(--fs-14); line-height: var(--lh-cn); color: var(--ink-600); margin: var(--sp-2) 0 0; }
+
+/* 主视觉卡 */
+.bs-focus { margin-bottom: var(--sp-6); }
+.bs-focus-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-4); }
+.bs-focus-count { font-size: var(--fs-20); font-weight: var(--fw-medium); letter-spacing: var(--ls-title);
+  font-variant-numeric: tabular-nums; margin-top: var(--sp-1); }
+.bs-progress { height: 8px; padding: 0; border-radius: var(--radius-pill); background: var(--butter-100);
+  overflow: hidden; margin: var(--sp-4) 0 var(--sp-2); }
+.bs-progress > span { display: block; height: 100%; border-radius: var(--radius-pill); background: var(--butter-300); }
+.bs-progress-meta { display: flex; justify-content: space-between; gap: var(--sp-4);
+  font-size: var(--fs-12); color: var(--ink-600); font-variant-numeric: tabular-nums; }
+
+/* 区块网格 */
+.bs-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin-bottom: var(--sp-6); }
+.bs-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+.bs-section-title { font-size: var(--fs-20); font-weight: var(--fw-medium); letter-spacing: var(--ls-title);
+  margin: var(--sp-8) 0 var(--sp-4); }
+.bs-spread { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.bs-card__hint { font-size: var(--fs-12); color: var(--ink-400); margin: 0 0 var(--sp-3); }
+.bs-link { font-size: var(--fs-12); color: var(--ink-600); text-decoration: none; }
+.bs-link:hover { color: var(--ink-900); }
+
+/* 卡片内列表：组间留白，不用逐行分割线 */
+.bs-card-list, .bs-focus-list { margin-top: var(--sp-3); }
+.bs-page .bs-list { background: transparent; border: 0; border-radius: 0; }
+.bs-page .bs-list-item { padding: 0 var(--sp-2); background: transparent; min-height: 56px; }
+.bs-page .bs-list-item + .bs-list-item { margin-top: 2px; }
+.bs-page .bs-list-item.is-hover { background: var(--butter-bg); }
+.bs-checkbox { width: 18px; height: 18px; accent-color: var(--butter-500); cursor: pointer; flex: none; }
+.bs-done { text-decoration: line-through; color: var(--ink-400); }
+
+/* 标签 chip：小面积强调 */
+.bs-tag { font-size: var(--fs-12); padding: 2px var(--sp-2); border-radius: var(--radius-pill);
+  background: var(--butter-bg); color: var(--ink-600); white-space: nowrap; flex: none; }
+.bs-tag--high { background: var(--butter-100); color: var(--ink-900); }
+.bs-tag--low { background: var(--butter-bg); color: var(--ink-400); }
+.bs-tag--progress { background: var(--butter-200); color: var(--ink-900); font-variant-numeric: tabular-nums; }
+
+/* 快速添加行：输入下边框，聚焦变黄 */
+.bs-quick-add { display: flex; gap: var(--sp-2); align-items: center; flex-wrap: wrap; margin-top: var(--sp-4); }
+.bs-quick-add input[type="text"] { flex: 1; min-width: 140px; border: 0; border-bottom: 1px solid var(--line);
+  background: transparent; color: var(--ink-900); font-size: var(--fs-14); padding: var(--sp-2) 0;
+  transition: border-color var(--dur) var(--ease); }
+.bs-quick-add input[type="text"]:focus { outline: 0; border-bottom: 2px solid var(--butter-300); }
+.bs-quick-add input[type="text"]::placeholder { color: var(--ink-400); }
+.bs-quick-add input[type="time"] { border: 1px solid var(--line); border-radius: var(--radius-card);
+  background: var(--butter-surface); color: var(--ink-900); padding: var(--sp-2); font-size: var(--fs-14); }
+
+/* 摘要卡：白底 + line 边框，hover 才出现黄色描边 */
+.bs-summary { cursor: pointer; border-radius: var(--radius-card); }
+.bs-summary:focus-visible { outline: 2px solid var(--butter-300); outline-offset: 2px; }
+.bs-summary .bs-card { height: 100%; transition: border-color var(--dur) var(--ease); }
+.bs-summary:hover .bs-card { border-color: var(--butter-300); }
+
+/* 空状态在首页更紧凑 */
+.bs-page .bs-empty { padding: var(--sp-4); }
+.bs-page .bs-empty__art { width: 88px; height: 70px; }
+
+/* 响应式 */
+@media (max-width: 900px) {
+  .bs-page { padding: var(--sp-4) var(--sp-4) var(--sp-8); }
+  .bs-grid-2, .bs-grid-3 { grid-template-columns: minmax(0, 1fr); }
+}

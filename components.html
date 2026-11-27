@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Butter Soft · 组件库</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--butter-bg); color: var(--ink-900);
+      font-family: var(--font-sans); font-size: var(--fs-14); line-height: var(--lh-cn); }
+    .pg { max-width: 980px; margin: 0 auto; padding: var(--sp-12) var(--sp-6); }
+    .pg h1 { font-family: var(--font-hand); font-size: var(--fs-32); font-weight: var(--fw-medium);
+      letter-spacing: var(--ls-title); margin: 0 0 var(--sp-2); }
+    .pg > p.sub { color: var(--ink-600); margin: 0 0 var(--sp-12); }
+    .sec { margin-bottom: var(--sp-12); }
+    .sec h2 { font-size: var(--fs-20); font-weight: var(--fw-medium); letter-spacing: var(--ls-title);
+      margin: 0 0 var(--sp-4); }
+    .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: var(--sp-4); }
+    .state-cell { background: var(--butter-surface); border: 1px solid var(--line);
+      border-radius: var(--radius-card); padding: var(--sp-4); }
+    .state-cell .cap { font-size: var(--fs-12); color: var(--ink-400); margin-bottom: var(--sp-3); }
+    .full { max-width: 520px; }
+  </style>
+</head>
+<body>
+  <div class="pg">
+    <h1>Butter Soft 组件库</h1>
+    <p class="sub">8 个组件 · default / hover / pressed / disabled / loading 全状态 · <span id="api-note"></span></p>
+    <div id="mount"></div>
+  </div>
+
+  <script type="module">
+    import * as ui from 'js/ui.js';
+    const ST = ['default', 'hover', 'pressed', 'disabled', 'loading'];
+    const CAP = { default: 'default', hover: 'hover', pressed: 'pressed', disabled: 'disabled', loading: 'loading' };
+    document.getElementById('api-note').textContent = '类型声明见 web/js/ui.d.ts';
+
+    const sections = [];
+    const sec = (title, body) => sections.push('<section class="sec"><h2>' + title + '</h2>' + body + '</section>');
+    const cells = (fn) => '<div class="states">' + ST.map(s =>
+      '<div class="state-cell"><div class="cap">' + CAP[s] + '</div>' + fn(s) + '</div>').join('') + '</div>';
+
+    // 1 Button
+    sec('1 · Button', cells(s => ui.button({ label: '保存', state: s })) +
+      '<div class="bs-preview-row" style="margin-top:16px">' +
+      ui.button({ label: '次按钮', variant: 'secondary' }) +
+      ui.button({ label: '删除', variant: 'danger' }) +
+      ui.button({ label: '底部主操作', size: 'lg' }) +
+      ui.button({ label: '小按钮', size: 'sm' }) + '</div>');
+
+    // 2 Card
+    sec('2 · Card', cells(s => ui.card({ label: '本月结余', value: '1,240', unit: '元', delta: '较上月 +320', deltaUp: true, state: s })) +
+      '<div style="margin-top:16px">' + ui.card({ label: 'Python 进度', value: '18', unit: '/ 40 章', size: 'lg', interactive: true }) + '</div>');
+
+    // 3 ListItem
+    sec('3 · ListItem', cells(s => ui.list([ui.listItem({ icon: '🌾', title: '杂粮', desc: '日常主食，管饱', value: '×3', state: s })])) +
+      '<div class="full" style="margin-top:16px">' + ui.list([
+        ui.listItem({ icon: '🌾', title: '杂粮', desc: '日常主食，管饱', value: '×3', clickable: true }),
+        ui.listItem({ icon: '🍰', title: '甜品', desc: '甜甜的开心加餐', value: '×1', clickable: true }),
+        ui.listItem({ icon: '🧋', title: '奶茶', desc: '快乐水，幸福感拉满', value: '×2', clickable: true }),
+      ]) + '</div>');
+
+    // 4 Chip
+    sec('4 · Chip', cells(s => ui.chip({ label: '全部', active: s === 'default', state: s === 'default' ? 'default' : s })) +
+      '<div class="bs-preview-row" style="margin-top:16px">' +
+      ui.chip({ label: '全部', active: true }) + ui.chip({ label: '进行中' }) + ui.chip({ label: '已完成' }) + '</div>');
+
+    // 5 InputRow
+    sec('5 · InputRow', cells(s => ui.inputRow({ label: '宠物名字', value: '小伴', placeholder: '给它起个名字', state: s })));
+
+    // 6 EmptyState
+    sec('6 · EmptyState', cells(s => ui.emptyState({ text: '这里还空空的', hint: '添加第一项，开始记录吧', state: s })));
+
+    // 7 BottomNav
+    const navItems = [
+      { id: 'home', label: '首页', icon: '⌂' }, { id: 'today', label: '计划', icon: '◷' },
+      { id: 'add', label: '添加', icon: '＋' }, { id: 'pet', label: '宠物', icon: '♡' },
+      { id: 'me', label: '我的', icon: '○' },
+    ];
+    sec('7 · BottomNav', '<div class="full">' + ST.map(s =>
+      '<div class="state-cell" style="margin-bottom:12px"><div class="cap">' + CAP[s] + '</div>' +
+      ui.bottomNav({ items: navItems, activeId: 'home', state: s === 'hover' || s === 'pressed' ? 'default' : s }) + '</div>').join('') + '</div>');
+
+    // 8 Dialog
+    sec('8 · Dialog', '<div class="full">' + ST.map(s =>
+      '<div class="state-cell" style="margin-bottom:12px;position:relative;min-height:170px"><div class="cap">' + CAP[s] + '</div>' +
+      '<div style="position:relative;min-height:130px">' + ui.dialog({
+        title: '确认删除', body: '删除后无法恢复，确定继续吗？', state: s,
+        actions: ui.button({ label: '取消', variant: 'secondary', size: 'sm' }) + ui.button({ label: '删除', variant: 'danger', size: 'sm' }),
+      }) + '</div></div>').join('') + '</div>');
+
+    document.getElementById('mount').innerHTML = sections.join('');
+  </script>
+</body>
+</html>
